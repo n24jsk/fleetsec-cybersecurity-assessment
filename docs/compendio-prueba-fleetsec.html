@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compendio General — Prueba Técnica Ingeniero de Ciberseguridad (FleetSec S.A.S.)</title>
+  <title>Compendio y Guía Reproducible — Prueba Técnica Ingeniero de Ciberseguridad (FleetSec S.A.S.)</title>
   <style>
     :root {
       --bg: #0b1220;
@@ -47,7 +47,7 @@
       margin-bottom: 12px;
     }
     h1 { margin: 0 0 10px; font-size: 30px; color: #fff; }
-    .subtitle { margin: 0 0 18px; color: #cbd5e1; max-width: 860px; font-size: 15px; }
+    .subtitle { margin: 0 0 18px; color: #cbd5e1; max-width: 900px; font-size: 15px; }
     .header-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .btn {
       display: inline-flex;
@@ -63,11 +63,12 @@
     }
     .btn.primary { background: #0284c7; border-color: #38bdf8; }
     .btn.ok { background: #15803d; border-color: #22c55e; }
+    .btn.warn { background: #b45309; border-color: #f59e0b; }
     nav.toc {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 18, 32, 0.94);
+      background: rgba(11, 18, 32, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
@@ -78,7 +79,7 @@
     main { padding: 28px 0 60px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 14px;
       margin-bottom: 28px;
     }
@@ -88,9 +89,10 @@
       border-radius: 12px;
       padding: 16px;
     }
-    .kpi .val { font-size: 26px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .kpi .val { font-size: 24px; font-weight: 800; color: #fff; line-height: 1.15; }
     .kpi .val.ok { color: var(--ok); }
     .kpi .val.accent { color: var(--accent); }
+    .kpi .val.warn { color: var(--warn); }
     .kpi .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
     section {
       background: var(--surface);
@@ -100,7 +102,7 @@
       margin-bottom: 22px;
     }
     section h2 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 20px;
       color: #fff;
       display: flex;
@@ -120,13 +122,18 @@
       color: #c7d2fe;
       border: 1px solid rgba(129, 140, 248, 0.35);
     }
-    h3 { color: #e2e8f0; font-size: 15.5px; margin: 18px 0 8px; }
+    .weight.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    h3 { color: #f8fafc; font-size: 15.5px; margin: 18px 0 8px; }
     p { color: #cbd5e1; margin: 8px 0 12px; font-size: 14.5px; }
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 12px 0;
-      font-size: 13.5px;
+      font-size: 13.3px;
     }
     th, td {
       border: 1px solid var(--border);
@@ -138,12 +145,25 @@
     tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
     code {
       font-family: Consolas, "Fira Code", monospace;
-      font-size: 12.5px;
+      font-size: 12.4px;
       background: #0f172a;
       border: 1px solid var(--border);
       padding: 1px 5px;
       border-radius: 4px;
       color: #bae6fd;
+    }
+    pre {
+      background: #090f1c;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: Consolas, "Fira Code", monospace;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      margin: 8px 0 14px;
+      line-height: 1.5;
     }
     .badge {
       display: inline-block;
@@ -159,9 +179,10 @@
     .b-high { background: #c2410c; }
     .b-med { background: #a16207; }
     .b-info { background: #0369a1; }
+    .b-warn { background: #b45309; }
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 14px;
       margin-top: 12px;
     }
@@ -171,10 +192,27 @@
       border-radius: 10px;
       padding: 14px 16px;
     }
-    .box h4 { margin: 0 0 8px; font-size: 14px; color: #fff; }
-    ul { margin: 6px 0 6px 18px; padding: 0; color: #cbd5e1; font-size: 14px; }
+    .box h4 { margin: 0 0 8px; font-size: 14.5px; color: #fff; }
+    .alert-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+    .step-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .step-card h4 { margin: 0 0 6px; font-size: 15px; color: #fff; }
+    ul, ol { margin: 6px 0 8px 20px; padding: 0; color: #cbd5e1; font-size: 14px; }
     li { margin-bottom: 5px; }
-    .checklist li { list-style: none; margin-left: -18px; }
+    .checklist li { list-style: none; margin-left: -20px; }
     footer {
       border-top: 1px solid var(--border);
       padding: 22px 0 40px;
@@ -185,7 +223,8 @@
     @media print {
       body { background: #fff; color: #0f172a; }
       nav.toc, .header-links { display: none; }
-      section, .kpi, .box { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+      section, .kpi, .box, .step-card { background: #fff; border-color: #cbd5e1; color: #0f172a; page-break-inside: avoid; }
+      pre { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
       p, li, td { color: #1e293b; }
       h1, h2, h3, h4, .kpi .val { color: #0f172a; }
       a { color: #0369a1; }
@@ -195,21 +234,22 @@
 <body>
   <header>
     <div class="container">
-      <span class="eyebrow">Compendio Ejecutivo &amp; Técnico · FleetSec S.A.S.</span>
+      <span class="eyebrow">Compendio Ejecutivo + Manual Reproducible Paso a Paso · FleetSec S.A.S.</span>
       <h1>Prueba Técnica — Ingeniero de Ciberseguridad</h1>
       <p class="subtitle">
-        Resumen integral de arquitectura, implementación, evidencias verificadas en CI/CD y enlaces directos a cada entregable desarrollado para <strong>FleetSec S.A.S.</strong> (telemetría de +60,000 vehículos, cumplimiento <strong>Ley 1581 de 2012</strong>, <strong>ISO/IEC 27001:2022</strong> y <strong>CIS AWS v1.4</strong>).
+        Documento maestro que explica <strong>qué se hizo</strong>, <strong>dónde quedaron todas las evidencias</strong>, <strong>qué hace falta</strong> para cerrar la entrega y <strong>cómo recrear manualmente todo el trabajo desde cero</strong> paso a paso.
       </p>
       <p style="font-size:13px; color:#94a3b8; margin:0;">
         <strong>Autor:</strong> Julian Samper (<code>n24jsk@gmail.com</code> / <code>@n24jsk</code>) &nbsp;|&nbsp;
-        <strong>Stack:</strong> Node.js 22/20 · Express · Docker · GitHub Actions · Terraform AWS · OWASP ZAP · Semgrep · Trivy · Checkov · Gitleaks · Sigma YAML &nbsp;|&nbsp;
+        <strong>Repositorio:</strong> <code>n24jsk/fleetsec-cybersecurity-assessment</code> &nbsp;|&nbsp;
         <strong>Fecha:</strong> 30 de diciembre de 2026
       </p>
       <div class="header-links">
         <a class="btn primary" href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment" target="_blank" rel="noopener">Repositorio GitHub</a>
-        <a class="btn ok" href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/actions/runs/52894077200" target="_blank" rel="noopener">Pipeline 7/7 Verde (2m 20s)</a>
+        <a class="btn ok" href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/actions" target="_blank" rel="noopener">GitHub Actions (7/7 Verde)</a>
+        <a class="btn" href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/architecture/security-architecture.html" target="_blank" rel="noopener">Arquitectura As-Is / To-Be</a>
         <a class="btn" href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/vapt/report/VAPT_Report_FleetSec.pdf" target="_blank" rel="noopener">Informe VAPT (PDF)</a>
-        <a class="btn" href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/README.md" target="_blank" rel="noopener">README Principal</a>
+        <a class="btn warn" href="#que-falta">Ver Qué Falta &amp; Cómo Hacerlo</a>
       </div>
     </div>
   </header>
@@ -217,324 +257,375 @@
   <nav class="toc">
     <div class="container toc-links">
       <a href="#resumen">Resumen</a>
-      <a href="#entregable-01">01 · DevSecOps (25%)</a>
-      <a href="#entregable-02">02 · VAPT &amp; Remediación (25%)</a>
-      <a href="#entregable-03">03 · Hardening AWS IaC (20%)</a>
-      <a href="#entregable-04">04 · Detección e IR (20%)</a>
-      <a href="#entregable-05">05 · Documentación, ADRs &amp; IA (10%)</a>
-      <a href="#bonus">Bonus (+10%)</a>
-      <a href="#commits">Commits &amp; Cierre</a>
+      <a href="#que-se-hizo">1. Qué se hizo</a>
+      <a href="#evidencias">2. Mapa de Evidencias</a>
+      <a href="#que-falta">3. Qué hace falta y cómo hacerlo</a>
+      <a href="#recrear">4. Guía de Recreación Manual (Paso a Paso)</a>
+      <a href="#entregables">5. Enlaces por Entregable</a>
     </div>
   </nav>
 
   <main class="container">
     <div id="resumen" class="kpi-grid">
       <div class="kpi">
+        <div class="val ok">51 / 51</div>
+        <div class="lbl">Archivos de entregables verificados</div>
+      </div>
+      <div class="kpi">
         <div class="val ok">7 / 7 PASS</div>
-        <div class="lbl">Jobs GitHub Actions en ~2m 20s (SLA ≤ 15m)</div>
+        <div class="lbl">Pipeline GitHub Actions (~2m 30s)</div>
       </div>
       <div class="kpi">
         <div class="val ok">12 / 12</div>
-        <div class="lbl">Hallazgos VAPT remediados (10 base + 2 bonus)</div>
-      </div>
-      <div class="kpi">
-        <div class="val accent">13 / 13</div>
-        <div class="lbl">Tests automatizados de seguridad (0 CVEs npm)</div>
+        <div class="lbl">Hallazgos VAPT remediados (13/13 tests)</div>
       </div>
       <div class="kpi">
         <div class="val accent">14 Controles</div>
-        <div class="lbl">Mapeados a CIS AWS v1.4 · ISO 27001 · Ley 1581</div>
+        <div class="lbl">CIS AWS v1.4 · ISO 27001 · Ley 1581</div>
       </div>
       <div class="kpi">
         <div class="val accent">4 Sigma + 8 ATT&amp;CK</div>
-        <div class="lbl">Reglas YAML validadas y matriz MITRE v14</div>
+        <div class="lbl">Detección e IR completo + Playbook CLI</div>
       </div>
       <div class="kpi">
-        <div class="val ok">16 Commits</div>
-        <div class="lbl">Atómicos Conventional Commits (Gitleaks OK)</div>
+        <div class="val warn">1 Pendiente</div>
+        <div class="lbl">Grabar video YouTube (≤ 10m, cámara)</div>
       </div>
     </div>
 
-    <!-- ENTREGABLE 01 -->
-    <section id="entregable-01">
+    <!-- SECCIÓN 1: QUÉ SE HIZO -->
+    <section id="que-se-hizo">
       <h2>
-        <span>01 · Pipeline DevSecOps Funcional (GitHub Actions)</span>
-        <span class="weight">Peso: 25% · Verificado en Vivo</span>
+        <span>1. Qué se hizo (Resumen Técnico por Fase)</span>
+        <span class="weight">6 Fases · 17+ Commits Atómicos</span>
       </h2>
       <p>
-        Se construyó la API endurecida <code>fleetsec-telemetry-api</code> en Node.js + Express con especificación <strong>OpenAPI 3.0</strong> y se desplegó un pipeline DevSecOps paralelo en GitHub Actions que ejecuta todos los controles en <strong>~2 minutos 20 segundos</strong> (cumpliendo holgadamente el límite de ≤ 15 minutos) mediante paralelización, caché de npm y Docker Buildx.
+        Se construyó desde cero el programa base de ciberseguridad para <strong>FleetSec S.A.S.</strong> (+60,000 vehículos, PII bajo Ley 1581 de 2012 e ISO 27001 en curso), resolviendo el escenario de brecha activa y los 5 bloques evaluados más los 2 bonus (+10%):
       </p>
       <table>
         <thead>
-          <tr><th>Stage / Job</th><th>Herramienta y Quality Gate</th><th>Estado Real CI</th><th>Entregable / Enlace</th></tr>
+          <tr><th>Fase</th><th>Qué se construyó</th><th>Problemas reales detectados y resueltos</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Unit &amp; Security Tests</strong></td>
-            <td><code>node --test</code> (13 pruebas duales: rechazo malicioso + flujo legítimo 200 OK)</td>
-            <td><span class="badge b-ok">PASS · 13s</span></td>
+            <td><strong>Fase 1 · Entorno &amp; App Hardened</strong></td>
+            <td>Repositorio Git aislado para <code>n24jsk@gmail.com</code>, hook <code>pre-commit</code> con Gitleaks, API Express (<code>app/</code>) con SQLite (<code>sql.js</code>), contrato <strong>OpenAPI 3.0</strong>, <code>Dockerfile</code> multi-stage pinneado, <code>docker-compose.yml</code> (+5% bonus) y 3 reglas Semgrep propias.</td>
+            <td><code>npm audit</code> detectó 7 CVEs (1 CRITICAL en <code>fast-xml-parser</code> + 5 HIGH + 1 MOD) en versiones iniciales; se actualizaron logrando <strong>0 vulnerabilidades</strong> y <strong>13/13 tests PASS</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 2 · VAPT &amp; Remediación</strong></td>
+            <td>Análisis, remediación en código y pruebas duales (payload malicioso rechazado + flujo legítimo OK) de <strong>V-01 a V-10 + 2 Bonus (V-11/V-12)</strong>. Compilación de <code>VAPT_Report_FleetSec.pdf</code> vía Edge headless e integración de <strong>OWASP Juice Shop</strong> en Docker Compose.</td>
+            <td>Aseguramiento de redacción de PII Ley 1581 en los 4 niveles de log (<code>DEBUG/INFO/WARN/ERROR</code>) y validación estricta de <code>JWT_SECRET</code> (≥32 chars) vía variables de entorno.</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 3 · Hardening AWS IaC</strong></td>
+            <td>Módulo <code>terraform/modules/security-baseline</code> completo: IAM, 3 CMKs KMS sin <code>Principal *</code>, S3 con Block Public Access + Glacier 180d + <strong>Object Lock COMPLIANCE</strong>, VPC 3 capas en 2 AZs + NACLs, RDS Multi-AZ cifrado privado (<code>force_ssl=1</code>), Secrets Manager 30d, CloudTrail + 4 alarmas, Config (6 reglas), GuardDuty, SecurityHub y WAF v2 (ALB + CloudFront).</td>
+            <td>Configuración offline en <code>terraform/envs/prod/main.tf</code> que permitió validar <code>terraform validate</code> y <code>terraform plan</code> sin cuenta AWS real + escaneo Checkov en CI.</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 4 · Pipeline DevSecOps</strong></td>
+            <td>Workflow paralelo en <code>.github/workflows/devsecops.yml</code>: Tests, Semgrep, Trivy FS (CVSS ≥8.0 directas / ≥9.0 indirectas) + SBOM CycloneDX, Gitleaks, Trivy Image, Terraform + Checkov, OWASP ZAP autenticado (Bearer JWT + Issue automático <code>security/medium</code>) y <code>Break-Glass</code> (2 CODEOWNERS + Issue CRITICAL).</td>
+            <td>En las corridas reales en GitHub Actions se corrigieron: tag <code>aquasecurity/trivy-action@v0.36.0</code>, 2 CVEs CRITICAL de Alpine 3.20 migrando a multi-stage <code>node:22-alpine3.21</code> + <code>apk upgrade</code>, y permisos de escritura/política de OWASP ZAP. Resultado final: <strong>7/7 jobs en VERDE (~2m 30s)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 5 · Detección e IR</strong></td>
+            <td>Enriquecimiento real de IOCs (<code>185.220.101.22</code> Tor), <code>threat-intel-set.txt</code> para GuardDuty, <strong>4 reglas Sigma YAML</strong> (3 obligatorias + bonus S3 bulk), Playbook AWS CLI con 5 pasos + rollback, <strong>8 técnicas MITRE ATT&amp;CK v14</strong>, RCA, Plan P1/P2/P3 y Resumen Ejecutivo CEO (Ley 1581 / SIC 15 días hábiles).</td>
+            <td>La consulta OSINT en vivo detectó discrepancia entre el ASN de la alerta (<code>AS 213151</code>) y el ASN activo en BGP/RIPE (<code>AS 60729</code>), documentado como hallazgo analítico.</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 6 · Documentación &amp; Arquitectura</strong></td>
+            <td>ADRs 001–003, Arquitectura dedicada As-Is vs. To-Be (Markdown + HTML interactivo), <code>README.md</code> completo con tabla de 14 controles y Reporte de IA obligatorio (sección 7.3 validada en 109 palabras ≤ 150), guion de video ≤ 10 min y este compendio reproducible.</td>
+            <td>Se descargaron y versionaron las evidencias reales de CI en <code>terraform/evidence/</code> y se crearon los diagramas dedicados en <code>docs/architecture/</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECCIÓN 2: DÓNDE QUEDARON LAS EVIDENCIAS -->
+    <section id="evidencias">
+      <h2>
+        <span>2. Dónde quedaron todas las Evidencias</span>
+        <span class="weight">Repo Local + GitHub + Actions Artifacts</span>
+      </h2>
+      <table>
+        <thead>
+          <tr><th>Tipo de Evidencia</th><th>Ruta en el Repositorio</th><th>Enlace Directo en GitHub</th><th>Qué demuestra</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pipeline DevSecOps 7/7 Verde</strong></td>
+            <td><code>.github/workflows/devsecops.yml</code></td>
+            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/actions/runs/52894077200" target="_blank" rel="noopener">Run #52894077200 (PASS · 2m 20s)</a></td>
+            <td>Ejecución real paralela de todos los stages, quality gates y artefactos subidos.</td>
+          </tr>
+          <tr>
+            <td><strong>SBOM CycloneDX · ZAP · Gitleaks SARIF</strong></td>
+            <td>Artefactos descargables en GitHub Actions</td>
+            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/actions/runs/52894077200#artifacts" target="_blank" rel="noopener">Sección Artifacts del Run</a></td>
+            <td><code>fleetsec-sbom-cyclonedx</code>, <code>owasp-zap-dast-report</code>, <code>gitleaks-results.sarif</code>, <code>terraform-validation-evidence</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Informe VAPT en PDF</strong></td>
+            <td><code>vapt/report/VAPT_Report_FleetSec.pdf</code></td>
+            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/vapt/report/VAPT_Report_FleetSec.pdf" target="_blank" rel="noopener">Ver PDF (278 KB)</a></td>
+            <td>Resumen ejecutivo ≤ 1 pág., 12 fichas CVSSv3.1/OWASP/CWE/Ley 1581 y Mapa de Superficie.</td>
+          </tr>
+          <tr>
+            <td><strong>Pruebas de Remediación (13/13)</strong></td>
+            <td><code>app/test/security.test.js</code></td>
             <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/test/security.test.js" target="_blank" rel="noopener">app/test/security.test.js</a></td>
+            <td>Validación dual automatizada (rechazo malicioso + flujo legítimo OK) para V-01..V-12.</td>
           </tr>
           <tr>
-            <td><strong>SAST + Reglas Propias</strong></td>
-            <td>Semgrep (<code>p/javascript</code>, <code>p/nodejs</code>, <code>p/owasp-top-ten</code>) + <strong>3 reglas propias</strong> (JWT sin <code>algorithms</code>, SQL template literals, <code>console.log</code> PII Ley 1581). Gate: 0 CRIT/HIGH.</td>
-            <td><span class="badge b-ok">PASS · 16s</span></td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/semgrep-rules/fleetsec-node-security.yml" target="_blank" rel="noopener">app/semgrep-rules/fleetsec-node-security.yml</a></td>
-          </tr>
-          <tr>
-            <td><strong>SCA + SBOM CycloneDX</strong></td>
-            <td>Trivy FS + script gate personalizado: bloquea <strong>CVSSv3 ≥ 8.0 directas</strong> y <strong>≥ 9.0 indirectas</strong>. Genera artefacto <strong>SBOM CycloneDX JSON</strong> en cada build.</td>
-            <td><span class="badge b-ok">PASS · 29s</span></td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/scripts/check-trivy-cvss.js" target="_blank" rel="noopener">.github/scripts/check-trivy-cvss.js</a></td>
-          </tr>
-          <tr>
-            <td><strong>DAST Autenticado</strong></td>
-            <td>OWASP ZAP Automation Framework con <strong>Bearer JWT</strong> dinámico sobre <code>/openapi.json</code> (10 URLs / ≥80% cobertura). HIGH/CRIT bloquean; MEDIUM crea Issue automático con label <code>security/medium</code>.</td>
-            <td><span class="badge b-ok">PASS · 2m 6s</span></td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/zap/zap-automation.yaml" target="_blank" rel="noopener">.github/zap/zap-automation.yaml</a></td>
-          </tr>
-          <tr>
-            <td><strong>Container Hardening</strong></td>
-            <td>Validación obligatoria de imagen pinneada (prohíbe <code>:latest</code>) + multi-stage <code>node:22-alpine3.21</code> con <code>apk upgrade</code> sin npm en runtime + Trivy Image (bloquea CRITICAL).</td>
-            <td><span class="badge b-ok">PASS · 1m 5s</span></td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/Dockerfile" target="_blank" rel="noopener">app/Dockerfile</a></td>
-          </tr>
-          <tr>
-            <td><strong>IaC Terraform &amp; Checkov</strong></td>
-            <td><code>terraform validate</code> + <code>terraform plan</code> offline + Checkov (bloquea SG <code>0.0.0.0/0</code> en puertos 22 y 3389).</td>
-            <td><span class="badge b-ok">PASS · 38s</span></td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/workflows/devsecops.yml" target="_blank" rel="noopener">.github/workflows/devsecops.yml</a></td>
-          </tr>
-          <tr>
-            <td><strong>Secrets Scanning</strong></td>
-            <td>Gitleaks en <strong>pre-commit hook</strong> local + stage CI (nunca omitible). Detecta claves AWS, JWTs y cadenas BD.</td>
-            <td><span class="badge b-ok">PASS · 8s</span></td>
+            <td><strong>Terraform Validate + Plan + Checkov</strong></td>
+            <td><code>terraform/evidence/</code></td>
             <td>
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.gitleaks.toml" target="_blank" rel="noopener">.gitleaks.toml</a> ·
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.pre-commit-config.yaml" target="_blank" rel="noopener">.pre-commit-config.yaml</a>
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/terraform-validate.txt" target="_blank" rel="noopener">validate</a> ·
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/terraform-plan.txt" target="_blank" rel="noopener">plan (115 KB)</a> ·
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/checkov-scan.txt" target="_blank" rel="noopener">checkov (35 KB)</a>
             </td>
+            <td>Outputs reales capturados directamente desde CI sin errores.</td>
           </tr>
           <tr>
-            <td><strong>Operación Break-Glass</strong></td>
-            <td>Doble aprobación vía <code>CODEOWNERS</code> + creación automática de Issue <code>security/critical</code> + bitácora auditada en Git.</td>
-            <td><span class="badge b-info">CONFIGURADO</span></td>
+            <td><strong>Arquitectura As-Is vs. To-Be</strong></td>
+            <td><code>docs/architecture/</code></td>
             <td>
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/CODEOWNERS" target="_blank" rel="noopener">CODEOWNERS</a> ·
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/break-glass/audit-log.md" target="_blank" rel="noopener">audit-log.md</a>
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/architecture/security-architecture.md" target="_blank" rel="noopener">Markdown</a> ·
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/architecture/security-architecture.html" target="_blank" rel="noopener">HTML Visual</a>
             </td>
+            <td>Diagramas Mermaid actual, propuesto AWS y DevSecOps + tabla comparativa.</td>
+          </tr>
+          <tr>
+            <td><strong>Artefactos IR &amp; Forensia</strong></td>
+            <td><code>incident-response/</code></td>
+            <td>
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/tree/main/incident-response/iocs" target="_blank" rel="noopener">IOCs/TI</a> ·
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/tree/main/incident-response/sigma-rules" target="_blank" rel="noopener">4 Sigma</a> ·
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/tree/main/incident-response/playbook" target="_blank" rel="noopener">Playbook/ATT&amp;CK</a> ·
+              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/tree/main/incident-response/reports" target="_blank" rel="noopener">RCA/CEO</a>
+            </td>
+            <td>IOCs enriquecidos, Threat Intel Set TXT, 4 reglas Sigma, Playbook AWS CLI + Rollback, 8 técnicas ATT&amp;CK, RCA y Resumen CEO.</td>
+          </tr>
+          <tr>
+            <td><strong>Historial Conventional Commits</strong></td>
+            <td>Rama <code>main</code> (<code>n24jsk@gmail.com</code>)</td>
+            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/commits/main" target="_blank" rel="noopener">Ver 17+ Commits</a></td>
+            <td>Commits atómicos, Gitleaks pre-commit verificado y autoría aislada en <code>n24jsk@gmail.com</code>.</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <!-- ENTREGABLE 02 -->
-    <section id="entregable-02">
+    <!-- SECCIÓN 3: QUÉ HACE FALTA Y CÓMO HACERLO -->
+    <section id="que-falta">
       <h2>
-        <span>02 · Análisis y Remediación de Vulnerabilidades (VAPT)</span>
-        <span class="weight">Peso: 25% + Bonus +5%</span>
+        <span>3. Qué hace falta y Cómo hacerlo (Acciones Finales del Candidato)</span>
+        <span class="weight warn">1 Obligatorio · 2 Opcionales Recomendados</span>
       </h2>
-      <p>
-        Se documentaron y remediaron <strong>12 de 12 vulnerabilidades</strong> (las 10 exigidas V-01 a V-10 más 2 hallazgos adicionales V-11 y V-12), incluyendo vectores CVSSv3.1 completos, mapeo OWASP Top 10 2021, CWE, impacto C/I/D + Ley 1581, Mapa de Superficie de Ataque, pruebas duales automatizadas y compilación del informe ejecutivo/técnico en PDF. Además, <code>docker-compose.yml</code> integra <strong>OWASP Juice Shop</strong> (<code>v17.1.1</code>) para demostración en laboratorio local.
-      </p>
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Vulnerabilidad (CWE)</th><th>CVSS v3.1</th><th>Remediación Implementada en Código</th><th>Test</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>V-01</strong></td><td>SQL Injection (CWE-89)</td><td><span class="badge b-crit">9.8 CRIT</span></td><td>Regex estricto de placa + consultas parametrizadas <code>?</code> (<code>app/src/db.js</code>)</td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-02</strong></td><td>Broken Auth / JWT <code>alg:none</code> (CWE-345)</td><td><span class="badge b-crit">9.1 CRIT</span></td><td><code>jwt.verify(..., { algorithms: ['HS256'], issuer, audience })</code> (<code>app/src/security.js</code>)</td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-03</strong></td><td>SSRF (CWE-918)</td><td><span class="badge b-high">8.8 HIGH</span></td><td>HTTPS obligatorio + host allowlist + bloqueo RFC1918, loopback y <code>169.254.169.254</code></td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-04</strong></td><td>XXE (CWE-611)</td><td><span class="badge b-high">8.6 HIGH</span></td><td>Bloqueo de <code>&lt;!DOCTYPE</code> / <code>&lt;!ENTITY</code> + <code>fast-xml-parser</code> parcheado con <code>processEntities: false</code></td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-05</strong></td><td>Mass Assignment (CWE-915)</td><td><span class="badge b-high">8.1 HIGH</span></td><td>Esquema <code>zod.object(...).strict()</code> permitiendo solo <code>full_name</code> y <code>phone</code></td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-06</strong></td><td>Path Traversal (CWE-22)</td><td><span class="badge b-high">7.5 HIGH</span></td><td>Regex <code>^[a-zA-Z0-9._-]+$</code>, <code>path.basename</code> y confinamiento estricto en <code>DOCS_DIR</code></td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-07</strong></td><td>Missing Rate Limiting (CWE-307)</td><td><span class="badge b-high">7.5 HIGH</span></td><td><code>express-rate-limit</code> en <code>/api/v1/auth/login</code> (429) + WAF v2 1,000 req/5min</td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-08</strong></td><td>Logging de PII / Ley 1581 (CWE-359)</td><td><span class="badge b-high">7.5 HIGH</span></td><td>Sanitizador recursivo en <code>app/src/logger.js</code> redactando PII en <code>DEBUG/INFO/WARN/ERROR</code></td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-09</strong></td><td>IDOR (CWE-639)</td><td><span class="badge b-med">6.5 MED</span></td><td>Verificación de propiedad <code>req.user.sub === id || role === 'admin'</code> (403)</td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-10</strong></td><td>Hardcoded Credentials (CWE-798)</td><td><span class="badge b-crit">9.0 CRIT</span></td><td><code>JWT_SECRET</code> obligatorio por variable de entorno (≥32 chars) / Secrets Manager + Gitleaks</td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-11*</strong></td><td>Security Headers &amp; CORS (CWE-942)</td><td><span class="badge b-high">7.1 HIGH</span></td><td><code>helmet()</code> (CSP, HSTS), sin <code>X-Powered-By</code> y CORS con allowlist estricto</td><td><span class="badge b-ok">PASS</span></td></tr>
-          <tr><td><strong>V-12*</strong></td><td>Stack Trace Leakage (CWE-209)</td><td><span class="badge b-med">5.3 MED</span></td><td>Manejador centralizado de errores con <code>correlationId</code> sin trazas internas</td><td><span class="badge b-ok">PASS</span></td></tr>
-        </tbody>
-      </table>
-      <div class="two-col">
-        <div class="box">
-          <h4>Documentos del Informe VAPT</h4>
-          <ul>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/vapt/report/VAPT_Report_FleetSec.pdf" target="_blank" rel="noopener">VAPT_Report_FleetSec.pdf</a> — Informe compilado listo para entrega (278 KB)</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/vapt/report/VAPT_Report_FleetSec.md" target="_blank" rel="noopener">VAPT_Report_FleetSec.md</a> — Versión Markdown detallada</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/vapt/report/VAPT_Report_FleetSec.html" target="_blank" rel="noopener">VAPT_Report_FleetSec.html</a> — Fuente HTML estilizada</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h4>Código Fuente Remediado y Contrato API</h4>
-          <ul>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/src/app.js" target="_blank" rel="noopener">app/src/app.js</a> — Endpoints endurecidos y error handler</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/src/security.js" target="_blank" rel="noopener">app/src/security.js</a> — JWT, SSRF y Path Traversal guards</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/src/logger.js" target="_blank" rel="noopener">app/src/logger.js</a> — Sanitizador PII Ley 1581</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/openapi.yaml" target="_blank" rel="noopener">app/openapi.yaml</a> — Contrato OpenAPI 3.0</li>
-          </ul>
-        </div>
+
+      <div class="alert-box">
+        <strong>Único requisito obligatorio pendiente para entregar:</strong> grabar el <strong>Video de Sustentación en YouTube (No listado, máx. 10 min, cámara activa con rostro visible durante toda la grabación)</strong> y pegar el enlace en <code>README.md</code>.
+      </div>
+
+      <div class="step-card">
+        <h4>Pendiente A (OBLIGATORIO) — Grabar y subir el Video de Sustentación (≤ 10 min)</h4>
+        <ol>
+          <li>Abre en tu navegador estas 4 pestañas antes de grabar:
+            <ul>
+              <li>Pestaña 1: <code>docs/architecture/security-architecture.html</code> (Arquitectura As-Is vs. To-Be)</li>
+              <li>Pestaña 2: <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/actions" target="_blank" rel="noopener">GitHub Actions (corrida 7/7 en verde)</a></li>
+              <li>Pestaña 3: Terminal local en <code>C:\Lab\Personal\Prueba-CiberSeguridad\app</code> + <code>vapt/report/VAPT_Report_FleetSec.pdf</code></li>
+              <li>Pestaña 4: Carpeta <code>incident-response/</code> en GitHub (IOCs, Sigma, Playbook, Resumen CEO)</li>
+            </ul>
+          </li>
+          <li>Graba con OBS Studio / Loom / Clipchamp manteniendo tu <strong>cámara activa todo el tiempo</strong> siguiendo el guion cronometrado en <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/video-script-10min.md" target="_blank" rel="noopener">docs/video-script-10min.md</a> (Arquitectura 0:00–2:15 → Pipeline 2:15–4:45 → 2 Vulnerabilidades 4:45–7:15 → Breach IR 7:15–10:00).</li>
+          <li>Súbelo a YouTube con visibilidad <strong>No listado (Unlisted)</strong>.</li>
+          <li>Pega el enlace en la línea 6 de <code>README.md</code> y haz commit + push:</li>
+        </ol>
+<pre>git add README.md
+git commit -m "docs(readme): add unlisted YouTube demo video link"
+git push origin main</pre>
+      </div>
+
+      <div class="step-card">
+        <h4>Pendiente B (OPCIONAL RECOMENDADO) — Levantar Docker Compose y capturar evidencias visuales en OWASP Juice Shop</h4>
+        <ol>
+          <li>Inicia <strong>Docker Desktop</strong> en Windows.</li>
+          <li>Levanta el entorno completo con un comando:</li>
+        </ol>
+<pre>cd C:\Lab\Personal\Prueba-CiberSeguridad
+docker compose up -d --build
+# API endurecida: http://localhost:3000/health  |  OpenAPI: http://localhost:3000/openapi.json
+# Laboratorio VAPT (OWASP Juice Shop): http://localhost:3001</pre>
+        <ol start="3">
+          <li>Si deseas anexar capturas de laboratorio a <code>vapt/report/VAPT_Report_FleetSec.html</code> y recompilar el PDF, ejecuta:</li>
+        </ol>
+<pre>&amp; "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer `
+  "--print-to-pdf=C:\Lab\Personal\Prueba-CiberSeguridad\vapt\report\VAPT_Report_FleetSec.pdf" `
+  "file:///C:/Lab/Personal/Prueba-CiberSeguridad/vapt/report/VAPT_Report_FleetSec.html"</pre>
+      </div>
+
+      <div class="step-card">
+        <h4>Pendiente C (OPCIONAL GOBIERNO) — Activar Branch Protection en GitHub para Break-Glass</h4>
+        <ol>
+          <li>En GitHub ve a <strong>Settings → Branches → Add branch protection rule</strong> para <code>main</code>.</li>
+          <li>Activa <em>Require a pull request before merging</em>, <em>Require approvals (2)</em>, <em>Require review from Code Owners</em> y <em>Require status checks to pass</em>.</li>
+          <li>Para demostrar Break-Glass en el video, puedes ir a <strong>Actions → FleetSec DevSecOps Pipeline → Run workflow</strong> y mostrar el input <code>break_glass</code> + <code>break_glass_reason</code> (que genera automáticamente un Issue con labels <code>security/critical</code> y <code>break-glass</code>).</li>
+        </ol>
       </div>
     </section>
 
-    <!-- ENTREGABLE 03 -->
-    <section id="entregable-03">
+    <!-- SECCIÓN 4: GUÍA DE RECREACIÓN MANUAL PASO A PASO -->
+    <section id="recrear">
       <h2>
-        <span>03 · Hardening de Infraestructura AWS — IaC Terraform</span>
-        <span class="weight">Peso: 20% · Validado + Checkov OK</span>
+        <span>4. Guía de Recreación Manual de Cero a Producción</span>
+        <span class="weight">Paso a Paso Reproducible</span>
       </h2>
       <p>
-        Módulo Terraform escrito desde cero en <code>terraform/modules/security-baseline</code> modelando una arquitectura segura para FleetSec sin requerir cuenta AWS real, validado en CI con <code>terraform validate</code>, <code>terraform plan</code> y <code>checkov</code> con evidencias reales almacenadas en el repositorio.
+        Sigue estos 7 pasos ordenados para recrear manualmente todo el proyecto desde una carpeta vacía en Windows (PowerShell):
       </p>
-      <div class="two-col">
-        <div class="box">
-          <h4>A. Controles de Infraestructura Core</h4>
-          <ul>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/kms.tf" target="_blank" rel="noopener">kms.tf</a> — 3 CMKs dedicadas (<code>rds</code>, <code>s3</code>, <code>ecs</code>), rotación anual, sin <code>Principal AWS *</code>.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/iam.tf" target="_blank" rel="noopener">iam.tf</a> — Política contraseñas (14 chars, 90d, 24 historial) y roles ECS mínimo privilegio.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/s3.tf" target="_blank" rel="noopener">s3.tf</a> — Block Public Access cuenta/bucket, SSE-KMS, Glacier 180d, TLS y <strong>Object Lock COMPLIANCE</strong>.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/vpc.tf" target="_blank" rel="noopener">vpc.tf</a> — VPC 3 capas en 2 AZs, NACLs en <code>data</code>, Flow Logs S3+CW, sin SG <code>0.0.0.0/0</code> salvo 80/443 en ALB.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/rds.tf" target="_blank" rel="noopener">rds.tf</a> y <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/secrets.tf" target="_blank" rel="noopener">secrets.tf</a> — RDS Multi-AZ cifrado CMK, privado, backups 7d, <code>rds.force_ssl=1</code>, <code>log_connections=1</code>, Secrets Manager rotación 30d.</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h4>B &amp; C. Monitoreo, WAF v2 y Evidencias CI</h4>
-          <ul>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/monitoring.tf" target="_blank" rel="noopener">monitoring.tf</a> — CloudTrail multi-región + 4 Alarmas CIS, Config (6 Managed Rules exactas), GuardDuty (S3 + Malware + SNS HIGH+), SecurityHub (FSBP + CIS v1.4).</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/waf.tf" target="_blank" rel="noopener">waf.tf</a> — WAF v2 ALB + CloudFront, SQLi/KnownBadInputs en BLOCK, CommonRuleSet justificado, Rate limit 1,000/5m en login, Geo <code>CO/PE/US</code> + excepción VPN.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/envs/prod/main.tf" target="_blank" rel="noopener">terraform/envs/prod/main.tf</a> — Entorno offline de validación.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/README.md" target="_blank" rel="noopener">README del módulo</a> — Tabla de 14 controles CIS/ISO/Ley 1581 y justificación WAF/VPN.</li>
-            <li><strong>Evidencias reales:</strong>
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/terraform-validate.txt" target="_blank" rel="noopener">terraform-validate.txt</a> ·
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/terraform-plan.txt" target="_blank" rel="noopener">terraform-plan.txt</a> ·
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/checkov-scan.txt" target="_blank" rel="noopener">checkov-scan.txt</a>
-            </li>
-          </ul>
-        </div>
+
+      <div class="step-card">
+        <h4>Paso 1 — Inicializar repositorio aislado para <code>n24jsk@gmail.com</code> y activar Gitleaks pre-commit</h4>
+<pre>mkdir fleetsec-cybersecurity-assessment &amp;&amp; cd fleetsec-cybersecurity-assessment
+git init -b main
+git config --local user.name "Julian Samper"
+git config --local user.email "n24jsk@gmail.com"
+git config --local credential.useHttpPath true
+
+# Instalar pre-commit (via uv) y activar hook Gitleaks definido en .pre-commit-config.yaml
+uv tool install --python 3.12 pre-commit
+pre-commit install</pre>
+      </div>
+
+      <div class="step-card">
+        <h4>Paso 2 — Construir la API Node.js + Express endurecida, OpenAPI 3.0 y verificar 0 CVEs + 13/13 Tests</h4>
+<pre>cd app
+npm install express@latest helmet@latest cors@latest express-rate-limit@latest fast-xml-parser@latest js-yaml@latest jsonwebtoken@latest bcryptjs@latest dotenv@latest sql.js@latest zod@latest
+
+# Verificar 0 vulnerabilidades en dependencias de produccion
+npm audit --omit=dev
+
+# Ejecutar suite completa de 13 pruebas de seguridad (V-01..V-10 + V-11/V-12)
+npm test</pre>
+        <p>Archivos clave a crear en <code>app/</code>: <code>src/db.js</code> (SQLite <code>sql.js</code> parametrizado), <code>src/logger.js</code> (sanitizador PII Ley 1581 en 4 niveles), <code>src/security.js</code> (JWT HS256 estricto, SSRF allowlist, Path Traversal guard), <code>src/app.js</code> (rutas + Helmet + CORS + rate limit + error handler), <code>openapi.yaml</code>, <code>Dockerfile</code> (multi-stage pinneado <code>node:22-alpine3.21</code>) y <code>semgrep-rules/fleetsec-node-security.yml</code> (3 reglas propias).</p>
+      </div>
+
+      <div class="step-card">
+        <h4>Paso 3 — Generar el Informe VAPT (Markdown, HTML y PDF)</h4>
+        <p>Redactar <code>vapt/report/VAPT_Report_FleetSec.md</code> y <code>vapt/report/VAPT_Report_FleetSec.html</code> con Resumen Ejecutivo (≤ 1 pág.), 12 fichas técnicas (CVSSv3.1, OWASP Top 10 2021, CWE, impacto C/I/D + Ley 1581, remediación y prueba dual) y Mapa de Superficie de Ataque, y compilar a PDF:</p>
+<pre>&amp; "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer `
+  "--print-to-pdf=$PWD\vapt\report\VAPT_Report_FleetSec.pdf" `
+  "file:///$($PWD -replace '\\','/')/vapt/report/VAPT_Report_FleetSec.html"</pre>
+      </div>
+
+      <div class="step-card">
+        <h4>Paso 4 — Crear y validar el Módulo Terraform <code>security-baseline</code> + Checkov</h4>
+        <p>Crear en <code>terraform/modules/security-baseline/</code> los archivos <code>versions.tf</code>, <code>variables.tf</code>, <code>kms.tf</code>, <code>iam.tf</code>, <code>s3.tf</code>, <code>vpc.tf</code>, <code>rds.tf</code>, <code>secrets.tf</code>, <code>monitoring.tf</code>, <code>waf.tf</code>, <code>outputs.tf</code> y <code>README.md</code>, e instanciarlos en <code>terraform/envs/prod/main.tf</code> con provider offline mock. Validar localmente (o en CI):</p>
+<pre>cd terraform/envs/prod
+mkdir -p ../../evidence
+terraform init -backend=false
+terraform validate | tee ../../evidence/terraform-validate.txt
+terraform plan -refresh=false -no-color | tee ../../evidence/terraform-plan.txt
+checkov -d ../../ --framework terraform</pre>
+      </div>
+
+      <div class="step-card">
+        <h4>Paso 5 — Configurar el Pipeline DevSecOps en GitHub Actions y subir con <code>gh</code></h4>
+        <p>Crear <code>.github/CODEOWNERS</code>, <code>.github/break-glass/</code>, <code>.github/scripts/check-trivy-cvss.js</code>, <code>.github/zap/zap-automation.yaml</code> y <code>.github/workflows/devsecops.yml</code>. Autenticar <code>gh</code> con <code>n24jsk@gmail.com</code>, aislar credenciales locales y publicar:</p>
+<pre># Iniciar sesion en GitHub CLI con cuenta n24jsk@gmail.com
+gh auth login --hostname github.com --git-protocol https --web --scopes "repo,workflow"
+
+# Aislar credential helper SOLO para este repo
+git config --local credential.helper ""
+git config --local --add credential.helper '!"C:/Users/JulianSamper/.local/bin/gh.exe" auth git-credential'
+
+# Crear repositorio publico y subir todos los commits atomicos
+gh repo create fleetsec-cybersecurity-assessment --public --source=. --remote=origin --push
+
+# Monitorear el pipeline en vivo hasta confirmar 7/7 en verde
+gh run watch --exit-status</pre>
+      </div>
+
+      <div class="step-card">
+        <h4>Paso 6 — Elaborar y validar el paquete de Detección e IR (Breach T+02:00)</h4>
+        <p>Crear los archivos en <code>incident-response/</code>: <code>iocs/iocs-enriched.md</code>, <code>iocs/threat-intel-set.txt</code>, las 4 reglas en <code>sigma-rules/</code>, <code>playbook/containment-playbook.md</code>, <code>playbook/mitre-attack-mapping.md</code>, <code>reports/rca-and-remediation-plan.md</code> y <code>reports/ceo-executive-summary.md</code>. Validar los YAML de Sigma:</p>
+<pre>node -e "const yaml=require('./app/node_modules/js-yaml'), fs=require('fs'); for (const f of ['01-cloudtrail-iam-admin-afterhours.yml','02-cloudtrail-deletetrail-antiforensics.yml','03-app-logs-sqli-query-params.yml','04-cloudtrail-s3-bulk-getobject-bonus.yml']) { const d=yaml.load(fs.readFileSync('incident-response/sigma-rules/'+f,'utf8')); console.log('OK:', f, d.level); }"</pre>
+      </div>
+
+      <div class="step-card">
+        <h4>Paso 7 — Descargar evidencias reales de CI, crear ADRs, Arquitectura y README</h4>
+<pre># Descargar evidencias reales de Terraform y Checkov del run exitoso de GitHub Actions
+$runId = (gh run list --limit 1 --json databaseId --jq '.[0].databaseId')
+gh run download $runId -n terraform-validation-evidence -D terraform/evidence
+
+# Validar que la seccion 7.3 del Reporte de IA no supere 150 palabras
+node -e "const t=require('fs').readFileSync('README.md','utf8'); const m=t.match(/### 7\.3[^\n]*\n+([^\n]+)/); console.log('Words:', m[1].trim().split(/\s+/).length);"
+
+# Commits atomicos finales y push
+git add terraform/evidence docs README.md
+git commit -m "docs: add real CI evidence, architecture diagrams, ADRs and final README"
+git push origin main</pre>
       </div>
     </section>
 
-    <!-- ENTREGABLE 04 -->
-    <section id="entregable-04">
+    <!-- SECCIÓN 5: ÍNDICE COMPLETO DE ENLACES POR ENTREGABLE -->
+    <section id="entregables">
       <h2>
-        <span>04 · Detección de Amenazas y Respuesta a Incidentes (Breach T+02:00)</span>
-        <span class="weight">Peso: 20% · Completo + Regla Bonus</span>
-      </h2>
-      <p>
-        Análisis forense y de respuesta completo sobre el incidente activo (<code>185.220.101.22</code> vía Tor, escalación de <code>svc-monitoring</code> a <code>AdministratorAccess</code>, exfiltración de <code>45.7 GB</code> en <code>fleetpay-prod-drivers</code>, imagen maliciosa <code>docker.io/attacker/exfil:latest</code>, intento bloqueado de <code>DeleteTrail</code> y exfiltración DNS en <code>i-0abc1234def56789</code>).
-      </p>
-      <table>
-        <thead>
-          <tr><th>Artefacto IR</th><th>Contenido Entregado</th><th>Enlace</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>IOCs Enriquecidos</strong></td>
-            <td>Inventario completo + enriquecimiento real de <code>185.220.101.22</code> (Tor Exit Node, hallazgo analítico AS 213151 vs AS 60729 BGP/RIPE, AbuseIPDB 100%, VT, Shodan, MISP/OTX) + proceso AWS CLI y Terraform.</td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/iocs/iocs-enriched.md" target="_blank" rel="noopener">iocs-enriched.md</a></td>
-          </tr>
-          <tr>
-            <td><strong>GuardDuty Threat Intel Set</strong></td>
-            <td>Lista TXT (una IP por línea) lista para carga en S3 + GuardDuty.</td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/iocs/threat-intel-set.txt" target="_blank" rel="noopener">threat-intel-set.txt</a></td>
-          </tr>
-          <tr>
-            <td><strong>4 Reglas Sigma YAML</strong></td>
-            <td>
-              (1) IAM Admin fuera de horario (00:00–06:00 UTC), (2) <code>DeleteTrail</code> anti-forensics (<code>critical</code>), (3) SQLi en app logs (<code>high</code>), (4) <strong>Bonus:</strong> S3 bulk <code>GetObject</code> (&gt;100 calls/5m).
-            </td>
-            <td>
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/sigma-rules/01-cloudtrail-iam-admin-afterhours.yml" target="_blank" rel="noopener">Regla 01</a> ·
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/sigma-rules/02-cloudtrail-deletetrail-antiforensics.yml" target="_blank" rel="noopener">Regla 02</a> ·
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/sigma-rules/03-app-logs-sqli-query-params.yml" target="_blank" rel="noopener">Regla 03</a> ·
-              <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/sigma-rules/04-cloudtrail-s3-bulk-getobject-bonus.yml" target="_blank" rel="noopener">Regla 04 (Bonus)</a>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Playbook de Contención</strong></td>
-            <td>5 pasos con comandos <strong>AWS CLI exactos</strong> (revocar llaves, desactivar IAM, revocar sesiones, aislar EC2 en SG cuarentena, snapshots EBS + S3 Write-Once) + <strong>Rollback individual</strong>.</td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/playbook/containment-playbook.md" target="_blank" rel="noopener">containment-playbook.md</a></td>
-          </tr>
-          <tr>
-            <td><strong>MITRE ATT&amp;CK v14</strong></td>
-            <td><strong>8 técnicas mapeadas</strong> (superando mínimo de 6): T1078.004, T1090.003, T1136.003, T1098.003, T1530, T1525, T1562.008, T1048.001/.003 con manifestación y mitigación.</td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/playbook/mitre-attack-mapping.md" target="_blank" rel="noopener">mitre-attack-mapping.md</a></td>
-          </tr>
-          <tr>
-            <td><strong>RCA y Plan P1/P2/P3</strong></td>
-            <td>Vector inicial justificado, attack path completo T+00:00→T+02:00, análisis de controles fallidos vs SCP exitosa y plan priorizado con esfuerzo y responsables.</td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/reports/rca-and-remediation-plan.md" target="_blank" rel="noopener">rca-and-remediation-plan.md</a></td>
-          </tr>
-          <tr>
-            <td><strong>Resumen Ejecutivo CEO</strong></td>
-            <td>≤ 1 pág. sin tecnicismos: qué ocurrió, 45.7 GB expuestos, impacto <strong>Ley 1581 (notificación SIC en 15 días hábiles)</strong> y 3 acciones inmediatas.</td>
-            <td><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/reports/ceo-executive-summary.md" target="_blank" rel="noopener">ceo-executive-summary.md</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- ENTREGABLE 05 & BONUS -->
-    <section id="entregable-05">
-      <h2>
-        <span>05 · Documentación, ADRs, Reporte de IA y Guion de Video</span>
-        <span class="weight">Peso: 10%</span>
+        <span>5. Índice Completo de Enlaces por Entregable</span>
+        <span class="weight">100% + 10% Bonus</span>
       </h2>
       <div class="two-col">
         <div class="box">
-          <h4>Documentación Arquitectónica y ADRs</h4>
+          <h4>01 · DevSecOps (25%) &amp; Bonus Compose (+5%)</h4>
           <ul>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/README.md" target="_blank" rel="noopener">README.md</a> — Setup, diagrama Mermaid (As-Is vs To-Be), tabla de cumplimiento (14 controles), Reporte de IA y Desafíos/Próximos Pasos.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/architecture/security-architecture.md" target="_blank" rel="noopener">Arquitectura As-Is vs. To-Be (Markdown)</a> y <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/architecture/security-architecture.html" target="_blank" rel="noopener">Versión Visual HTML</a> — Diagramas detallados actual, propuesto y DevSecOps + comparativa por dominio.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/adr/001-devsecops-pipeline-and-break-glass.md" target="_blank" rel="noopener">ADR-001</a> — Pipeline DevSecOps paralelo y Break-Glass.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/adr/002-aws-zero-trust-and-kms-isolation.md" target="_blank" rel="noopener">ADR-002</a> — Aislamiento KMS por servicio, Object Lock y tuning WAF v2.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/adr/003-pii-sanitization-and-secrets-management.md" target="_blank" rel="noopener">ADR-003</a> — Sanitización PII Ley 1581 y gestión de secretos.</li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/workflows/devsecops.yml" target="_blank" rel="noopener">.github/workflows/devsecops.yml</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/CODEOWNERS" target="_blank" rel="noopener">.github/CODEOWNERS</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/zap/zap-automation.yaml" target="_blank" rel="noopener">.github/zap/zap-automation.yaml</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/scripts/check-trivy-cvss.js" target="_blank" rel="noopener">.github/scripts/check-trivy-cvss.js</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/break-glass/README.md" target="_blank" rel="noopener">.github/break-glass/README.md</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.github/break-glass/audit-log.md" target="_blank" rel="noopener">audit-log.md</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/semgrep-rules/fleetsec-node-security.yml" target="_blank" rel="noopener">app/semgrep-rules/fleetsec-node-security.yml</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.gitleaks.toml" target="_blank" rel="noopener">.gitleaks.toml</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/.pre-commit-config.yaml" target="_blank" rel="noopener">.pre-commit-config.yaml</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docker-compose.yml" target="_blank" rel="noopener">docker-compose.yml</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/Dockerfile" target="_blank" rel="noopener">app/Dockerfile</a></li>
           </ul>
         </div>
         <div class="box">
-          <h4>Reporte de IA (Obligatorio) &amp; Video (≤ 10 min)</h4>
+          <h4>02 · VAPT y Remediación (25% + 5% Bonus)</h4>
           <ul>
-            <li><strong>Error real detectado y corregido:</strong> <code>npm audit --omit=dev</code> descubrió 7 CVEs (1 CRITICAL en <code>fast-xml-parser</code> + 5 HIGH + 1 MOD) en versiones sugeridas inicialmente; se actualizaron logrando <strong>0 vulnerabilidades</strong>. Además, verificación en vivo de BGP corrigió ASN de <code>185.220.101.22</code>.</li>
-            <li><strong>Sección 7.3 (≤ 150 palabras):</strong> Validada automáticamente en <strong>109 palabras</strong>.</li>
-            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/video-script-10min.md" target="_blank" rel="noopener">docs/video-script-10min.md</a> — Guion cronometrado por bloques para grabación en YouTube No listado con cámara activa.</li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/vapt/report/VAPT_Report_FleetSec.pdf" target="_blank" rel="noopener">vapt/report/VAPT_Report_FleetSec.pdf</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/vapt/report/VAPT_Report_FleetSec.md" target="_blank" rel="noopener">vapt/report/VAPT_Report_FleetSec.md</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/test/security.test.js" target="_blank" rel="noopener">app/test/security.test.js</a> (13/13 PASS)</li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/src/app.js" target="_blank" rel="noopener">app/src/app.js</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/src/security.js" target="_blank" rel="noopener">security.js</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/src/logger.js" target="_blank" rel="noopener">logger.js</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/src/db.js" target="_blank" rel="noopener">db.js</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/app/openapi.yaml" target="_blank" rel="noopener">app/openapi.yaml</a></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>03 · Hardening AWS IaC Terraform (20%)</h4>
+          <ul>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/tree/main/terraform/modules/security-baseline" target="_blank" rel="noopener">terraform/modules/security-baseline/</a> (iam, s3, vpc, rds, kms, secrets, monitoring, waf)</li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/modules/security-baseline/README.md" target="_blank" rel="noopener">README del módulo (CIS/ISO/Ley 1581 + WAF/VPN)</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/envs/prod/main.tf" target="_blank" rel="noopener">terraform/envs/prod/main.tf</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/terraform-validate.txt" target="_blank" rel="noopener">terraform-validate.txt</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/terraform-plan.txt" target="_blank" rel="noopener">terraform-plan.txt</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/terraform/evidence/checkov-scan.txt" target="_blank" rel="noopener">checkov-scan.txt</a></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>04 · Detección e IR (20%) &amp; 05 · Docs (10%)</h4>
+          <ul>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/iocs/iocs-enriched.md" target="_blank" rel="noopener">iocs-enriched.md</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/iocs/threat-intel-set.txt" target="_blank" rel="noopener">threat-intel-set.txt</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/tree/main/incident-response/sigma-rules" target="_blank" rel="noopener">incident-response/sigma-rules/</a> (4 reglas YAML)</li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/playbook/containment-playbook.md" target="_blank" rel="noopener">containment-playbook.md</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/playbook/mitre-attack-mapping.md" target="_blank" rel="noopener">mitre-attack-mapping.md</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/reports/rca-and-remediation-plan.md" target="_blank" rel="noopener">rca-and-remediation-plan.md</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/incident-response/reports/ceo-executive-summary.md" target="_blank" rel="noopener">ceo-executive-summary.md</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/architecture/security-architecture.md" target="_blank" rel="noopener">Arquitectura MD</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/architecture/security-architecture.html" target="_blank" rel="noopener">Arquitectura HTML</a></li>
+            <li><a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/tree/main/docs/adr" target="_blank" rel="noopener">ADRs 001–003</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/video-script-10min.md" target="_blank" rel="noopener">Guion Video 10m</a> · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/README.md" target="_blank" rel="noopener">README.md</a></li>
           </ul>
         </div>
       </div>
-    </section>
-
-    <section id="bonus">
-      <h2>
-        <span>Bonus Implementados</span>
-        <span class="weight">+10% Adicional</span>
-      </h2>
-      <ul>
-        <li><strong>+5% Entorno completo en 1 comando:</strong> <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docker-compose.yml" target="_blank" rel="noopener">docker-compose.yml</a> levanta la API endurecida (<code>:3000</code>, <code>read_only: true</code>, <code>cap_drop: ALL</code>) junto con OWASP Juice Shop pinneado (<code>:3001</code>).</li>
-        <li><strong>+5% Hallazgos adicionales reproducibles:</strong> <strong>V-11</strong> (Missing Security Headers &amp; Permissive CORS, CWE-942, CVSS 7.1) y <strong>V-12</strong> (Stack Trace &amp; Verbose Error Leakage, CWE-209, CVSS 5.3) documentados en el informe VAPT y verificados en <code>app/test/security.test.js</code>.</li>
-      </ul>
-    </section>
-
-    <section id="commits">
-      <h2>
-        <span>Trazabilidad Git (Conventional Commits) y Checklist Final</span>
-        <span class="weight">Cuenta: n24jsk@gmail.com</span>
-      </h2>
-      <p>
-        Todos los cambios fueron versionados de forma incremental en la rama <code>main</code> con identidad local <code>n24jsk@gmail.com</code> y validación <strong>Gitleaks pre-commit</strong> en cada commit:
-        <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/commits/main" target="_blank" rel="noopener">Ver historial completo de commits en GitHub</a>.
-      </p>
-      <ul class="checklist">
-        <li>✅ Repositorio público creado en <code>n24jsk/fleetsec-cybersecurity-assessment</code> con commits atómicos Conventional Commits.</li>
-        <li>✅ Pipeline DevSecOps ejecutado en vivo con <strong>7/7 jobs en verde</strong> y artefactos subidos (SBOM CycloneDX, ZAP Report, Gitleaks SARIF, Terraform Evidence).</li>
-        <li>✅ Informe VAPT compilado en PDF + 13/13 tests de remediación aprobados + <code>0 vulnerabilities</code> en <code>npm audit</code>.</li>
-        <li>✅ Módulo Terraform validado sin errores con outputs reales de <code>validate</code>, <code>plan</code> y <code>checkov</code> en el repo.</li>
-        <li>✅ Artefactos IR completos (IOCs, GuardDuty TXT, 4 reglas Sigma, Playbook AWS CLI + Rollback, 8 técnicas ATT&amp;CK, RCA, Resumen CEO).</li>
-        <li>⏳ <strong>Único paso pendiente del candidato:</strong> Grabar el video de YouTube No listado (máx. 10 min, cámara activa) con <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/docs/video-script-10min.md" target="_blank" rel="noopener">docs/video-script-10min.md</a> y pegar el link en el encabezado de <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment/blob/main/README.md" target="_blank" rel="noopener">README.md</a>.</li>
-      </ul>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      Compendio generado para la Prueba Técnica de Ingeniero de Ciberseguridad — FleetSec S.A.S. · Repositorio: <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment" target="_blank" rel="noopener">github.com/n24jsk/fleetsec-cybersecurity-assessment</a>
+      Compendio y Guía Reproducible — Prueba Técnica Ingeniero de Ciberseguridad · FleetSec S.A.S. · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment" target="_blank" rel="noopener">github.com/n24jsk/fleetsec-cybersecurity-assessment</a>
     </div>
   </footer>
 </body>
