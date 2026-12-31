@@ -1,0 +1,31 @@
+title: AWS CloudTrail DeleteTrail Anti-Forensics Attempt
+id: 8b4d1e25-5a7c-4f92-8e3b-2a6c9d01e502
+status: stable
+description: >
+  Detecta cualquier intento (exitoso o bloqueado por SCP/IAM) de eliminar, detener o
+  alterar la bitacora de CloudTrail (DeleteTrail / StopLogging).
+  Correlacionado con T+01:45 del incidente FleetSec.
+references:
+  - https://attack.mitre.org/techniques/T1562/008/
+author: Julian Samper (@n24jsk) - FleetSec Cyber Defense
+date: 2026/12/30
+tags:
+  - attack.defense_evasion
+  - attack.t1562.008
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+      - DeleteTrail
+      - StopLogging
+      - UpdateTrail
+  keywords:
+    - 'DeleteTrail'
+    - 'StopLogging'
+  condition: selection and keywords
+falsepositives:
+  - Descomisionamiento planificado de cuentas AWS en ambientes sandbox por equipo de Cloud Platform
+level: critical

@@ -1,0 +1,31 @@
+title: AWS S3 Bulk GetObject Data Exfiltration (>100 Calls / 5 Min Same User & Bucket)
+id: 4d6f3a47-7c9e-4b14-a05d-4c8e1f23a704
+status: stable
+description: >
+  Regla Bonus: Detecta posible exfiltracion masiva en S3 cuando un mismo usuario IAM
+  ejecuta mas de 100 llamadas s3:GetObject en una ventana de 5 minutos sobre el mismo bucket.
+  Correlacionado con T+00:35 del incidente FleetSec (387 GetObject / 8 min en fleetpay-prod-drivers).
+references:
+  - https://attack.mitre.org/techniques/T1530/
+author: Julian Samper (@n24jsk) - FleetSec Cyber Defense
+date: 2026/12/30
+tags:
+  - attack.collection
+  - attack.exfiltration
+  - attack.t1530
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName: GetObject
+  keywords:
+    - 'GetObject'
+    - 's3.amazonaws.com'
+  timeframe: 5m
+  condition: selection and keywords | count() by userIdentity.arn, requestParameters.bucketName > 100
+falsepositives:
+  - Jobs batch legitimos de analitica/ETL (excluir roles IAM dedicados de Glue/EMR/Athena)
+  - Procesos programados de respaldo o migracion aprobados por cambio
+level: high

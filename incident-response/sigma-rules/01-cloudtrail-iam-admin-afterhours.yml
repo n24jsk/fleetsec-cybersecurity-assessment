@@ -1,0 +1,37 @@
+title: AWS IAM AdministratorAccess Attached to User Outside Business Hours (UTC)
+id: 7f2c9a14-3b8e-4c61-9d2a-1e5b8c90f401
+status: stable
+description: >
+  Detecta la adjuncion de politicas de privilegio administrativo (AdministratorAccess)
+  a un usuario IAM mediante CloudTrail fuera del horario laboral (00:00-06:00 UTC).
+  Correlacionado con T+00:22 del incidente FleetSec (svc-monitoring).
+references:
+  - https://attack.mitre.org/techniques/T1098/003/
+author: Julian Samper (@n24jsk) - FleetSec Cyber Defense
+date: 2026/12/30
+tags:
+  - attack.privilege_escalation
+  - attack.persistence
+  - attack.t1098.003
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_event:
+    eventSource: iam.amazonaws.com
+    eventName:
+      - AttachUserPolicy
+      - PutUserPolicy
+  selection_admin_policy:
+    requestParameters.policyArn|contains:
+      - 'arn:aws:iam::aws:policy/AdministratorAccess'
+      - 'PowerUserAccess'
+  selection_after_hours_utc:
+    eventTime|re: 'T0[0-5]:[0-5][0-9]:[0-5][0-9]Z$'
+  keywords:
+    - 'AdministratorAccess'
+  condition: selection_event and selection_admin_policy and selection_after_hours_utc and keywords
+falsepositives:
+  - Cambios de emergencia autorizados via Break-Glass durante ventanas nocturnas de mantenimiento
+  - Automatizaciones de aprovisionamiento CI/CD mal acotadas que requieran refactor a IAM Roles
+level: high

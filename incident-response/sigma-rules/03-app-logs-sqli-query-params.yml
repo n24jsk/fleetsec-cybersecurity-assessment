@@ -1,0 +1,40 @@
+title: SQL Injection Patterns Detected in Application Query Parameters
+id: 9c5e2f36-6b8d-4a03-9f4c-3b7d0e12f603
+status: stable
+description: >
+  Detecta patrones de inyeccion SQL (UNION SELECT, boolean tautologies, comentarios SQL y
+  funciones de temporizacion) en parametros de consulta HTTP registrados por la API de FleetSec.
+references:
+  - https://attack.mitre.org/techniques/T1190/
+  - https://owasp.org/www-community/attacks/SQL_Injection
+author: Julian Samper (@n24jsk) - FleetSec Cyber Defense
+date: 2026/12/30
+tags:
+  - attack.initial_access
+  - attack.t1190
+logsource:
+  category: webserver
+  product: fleetsec_api
+detection:
+  selection_query:
+    cs-uri-query|contains:
+      - 'UNION SELECT'
+      - 'UNION%20SELECT'
+      - "' OR '1'='1"
+      - '%27%20OR%20%271%27%3D%271'
+      - 'OR 1=1--'
+      - 'SLEEP('
+      - 'BENCHMARK('
+      - 'INFORMATION_SCHEMA'
+      - 'sqlite_master'
+  keywords:
+    - 'SELECT'
+    - 'UNION'
+    - 'OR 1=1'
+    - 'sqlite_master'
+    - 'INFORMATION_SCHEMA'
+  condition: selection_query or keywords
+falsepositives:
+  - Pruebas de seguridad autorizadas (DAST OWASP ZAP en staging)
+  - Busquedas de texto libre que contengan palabras reservadas SQL sin operadores de inyeccion
+level: high
