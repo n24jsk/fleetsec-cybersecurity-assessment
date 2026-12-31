@@ -124,7 +124,6 @@ jobs:
             p/nodejs
             p/owasp-top-ten
             app/semgrep-rules/fleetsec-node-security.yml
-          auditOn: push
 
   # ============================================================================
   # 3. SCA + SBOM CycloneDX (Trivy FS: CVSS >= 8.0 direct / >= 9.0 indirect)
@@ -141,7 +140,7 @@ jobs:
           node-version: "20"
 
       - name: Trivy Filesystem Vulnerability Scan (JSON)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "fs"
           scan-ref: "app"
@@ -153,7 +152,7 @@ jobs:
         run: node .github/scripts/check-trivy-cvss.js trivy-fs-report.json app/package.json
 
       - name: Generate CycloneDX JSON SBOM
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "fs"
           scan-ref: "app"
@@ -217,7 +216,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Trivy Image Scan (Block CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         continue-on-error: ${{ github.event_name == 'workflow_dispatch' && inputs.break_glass == true }}
         with:
           image-ref: "fleetsec-api:${{ github.sha }}"
@@ -244,6 +243,7 @@ jobs:
       - name: Terraform Init, Validate & Offline Plan
         working-directory: terraform/envs/prod
         run: |
+          mkdir -p ../../evidence
           terraform init -backend=false
           terraform validate | tee ../../evidence/terraform-validate.txt
           terraform plan -refresh=false -no-color | tee ../../evidence/terraform-plan.txt

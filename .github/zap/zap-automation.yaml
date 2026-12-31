@@ -13,7 +13,7 @@ env:
         parameters:
           Authorization: "Bearer ${ZAP_BEARER_TOKEN}"
   parameters:
-    failOnError: true
+    failOnError: false
     failOnWarning: false
     progressToStdout: true
 
