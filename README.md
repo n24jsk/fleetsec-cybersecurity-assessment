@@ -50,6 +50,8 @@ checkov -d ../../
 
 ## 3. Arquitectura de Seguridad — Estado Actual vs. Estado Objetivo
 
+> Documento completo con diagramas separados (As-Is, To-Be y Pipeline DevSecOps) y tabla comparativa por dominio en [docs/architecture/security-architecture.md](docs/architecture/security-architecture.md) y versión visual interactiva en [docs/architecture/security-architecture.html](docs/architecture/security-architecture.html).
+
 ```mermaid
 flowchart LR
   subgraph ASIS["Estado Actual (Pre-Hardening / Escenario Incidente)"]

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de Seguridad (As-Is vs. To-Be) — FleetSec S.A.S.</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: #243454;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --crit: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header { background: linear-gradient(135deg, #0f172a, #0c4a6e); border-bottom: 1px solid var(--border); padding: 28px 20px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+    h1 { margin: 0 0 6px; font-size: 26px; color: #fff; }
+    .sub { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+    main { padding: 24px 0 48px; }
+    section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 22px; }
+    h2 { margin: 0 0 12px; font-size: 19px; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+    .tag-crit { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .tag-ok { background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    .tag-info { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+    .diagram-wrap { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: var(--surface-2); color: #fff; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { color: #cbd5e1; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Arquitectura de Seguridad — Estado Actual (As-Is) vs. Propuesta (To-Be)</h1>
+      <p class="sub">FleetSec S.A.S. (+60,000 vehículos) · CIS AWS v1.4 · ISO/IEC 27001:2022 · Ley 1581 de 2012 · <a href="https://github.com/n24jsk/fleetsec-cybersecurity-assessment" target="_blank" rel="noopener">Repositorio GitHub</a></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2><span>1. Arquitectura Actual (As-Is — Pre-Hardening)</span><span class="tag tag-crit">Riesgo: CRÍTICO</span></h2>
+      <p>Modela las brechas estructurales que permitieron la intrusión desde Tor (<code>185.220.101.22</code>), la escalación de <code>svc-monitoring</code> a <code>AdministratorAccess</code> y la exfiltración de <strong>45.7 GB</strong> de datos de conductores.</p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TB
+  ATK["Atacante Externo\nTor Exit Node 185.220.101.22"] -->|"T+00:00 Login consola sin MFA"| IAM["IAM sin MFA ni Boundaries\nsvc-monitoring"]
+  IAM -->|"T+00:15 CreateLoginProfile\nT+00:22 AdministratorAccess"| PRIV["Escalacion Total\nAdministratorAccess"]
+  PRIV -->|"T+00:35 387x s3:GetObject (45.7 GB)"| S3["S3 fleetpay-prod-drivers\nSin VPC Endpoint"]
+  PRIV -->|"T+00:58 12x kms:Decrypt"| KMS["CMK Compartida prod-data-key"]
+  PRIV -->|"T+01:40 RegisterTaskDefinition"| ECS["ECS Produccion\ndocker.io/attacker/exfil:latest"]
+  PRIV -.->|"T+01:45 DeleteTrail (BLOQUEADO por SCP)"| CT["CloudTrail"]
+  EC2["EC2 i-0abc1234def56789 (10.0.2.45)\nEgress Abierto"] -->|"T+01:10 ~49 GB TCP/443 + T+01:50 DNS Exfil"| ATK
+  APP["API Pre-Hardening\nSQLi · JWT alg:none · SSRF · XXE · PII Logs · Hardcoded Secrets"] --> DB["BD sin cifrado dedicado"]
+        </pre>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>2. Arquitectura Propuesta (To-Be — FleetSec Hardened en AWS)</span><span class="tag tag-ok">Riesgo: BAJO (Controlado)</span></h2>
+      <p>Implementada en <code>terraform/modules/security-baseline/</code> (validada con <code>terraform validate</code>, <code>terraform plan</code> y <code>checkov</code> en CI) junto con la API endurecida en <code>app/</code>.</p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TB
+  USR["Usuarios CO / PE / US\n+ IP Set VPN Corporativa"] --> CF["CloudFront + WAF v2 Edge\nGeo + Rate Limit 1000/5m + SQLi + BadInputs"]
+  CF --> ALB["ALB Publico (2 AZs)\nWAF v2 Regional + Unico SG 80/443"]
+
+  subgraph VPC["VPC 10.0.0.0/16 (3 Capas x 2 AZs)"]
+    ALB -->|"TCP/3000 desde SG ALB"| ECS["Subred App: ECS Fargate Hardened\nImagen Pinneada Multi-Stage · No-Root\nHelmet · Zod · SQL Param · JWT HS256 · PII Sanitizer"]
+    ECS -->|"TCP/5432 + NACL Data"| RDS["Subred Data: RDS PostgreSQL Multi-AZ\nPrivado · CMK RDS · Backups 7d · force_ssl=1"]
+  end
+
+  ECS -->|"IAM Role Minimo Privilegio"| SM["Secrets Manager\nRotacion 30d + CMK RDS"]
+  ECS -->|"IAM Role Scoped"| S3DATA["S3 Telemetria\nBlock Public · SSE-KMS (CMK S3) · Glacier 180d"]
+
+  subgraph MON["Deteccion, Cumplimiento e Inmutabilidad Forense"]
+    CT2["CloudTrail Multi-Region\n+ 4 Alarmas CIS"] --> WORM["S3 Audit Logs\nObject Lock COMPLIANCE (365d)"]
+    CFG["AWS Config (6 Managed Rules)"] --> WORM
+    FLOW["VPC Flow Logs (ALL)"] --> WORM
+    GD["GuardDuty (S3 + Malware + TI Set)"] --> SNS["SNS KMS -> SOC HIGH/CRIT"]
+    CT2 --> SNS
+    SH["SecurityHub (FSBP + CIS v1.4 >= 80%)"]
+  end
+        </pre>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>3. Arquitectura del Pipeline DevSecOps (CI/CD + Break-Glass)</span><span class="tag tag-info">7/7 Jobs PASS · ~2m 20s</span></h2>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart LR
+  DEV["Commit Local\nGitleaks Pre-Commit"] --> GH["GitHub Actions\nmain / PR"]
+  GH --> T1["Unit & Security Tests\n13/13 PASS (13s)"]
+  GH --> T2["SAST Semgrep\n+ 3 Reglas Propias (16s)"]
+  GH --> T3["SCA Trivy FS\nCVSS 8.0/9.0 + SBOM (29s)"]
+  GH --> T4["Gitleaks CI\nObligatorio (8s)"]
+  GH --> T5["Container Trivy\nTag Pinneado 0 CRIT (1m5s)"]
+  GH --> T6["Terraform + Checkov\nValidate/Plan/SG (38s)"]
+  T1 --> T7["DAST OWASP ZAP\nBearer JWT · 10 URLs (2m6s)"]
+  T7 -->|"MEDIUM"| ISS["Issue security/medium"]
+  BG["Break-Glass\n2 CODEOWNERS"] --> ISSC["Issue CRITICAL + audit-log.md"]
+        </pre>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>4. Comparativa As-Is vs. To-Be por Dominio</span></h2>
+      <table>
+        <thead>
+          <tr><th>Dominio</th><th>Estado Actual (As-Is)</th><th>Arquitectura Propuesta (To-Be)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Identidad</strong></td><td>Credenciales estáticas sin MFA; <code>svc-monitoring</code> con <code>AdministratorAccess</code>.</td><td>Password Policy CIS (14 chars/90d/24), Roles ECS mínimo privilegio sin <code>*</code>, Root MFA auditado por Config.</td></tr>
+          <tr><td><strong>Perímetro</strong></td><td>Sin WAF ni geo-restricción; acceso directo desde Tor.</td><td>WAF v2 en CloudFront + ALB (SQLi, KnownBadInputs, CommonRuleSet), Rate limit 1,000/5m, Geo <code>CO/PE/US</code> + IP Set VPN.</td></tr>
+          <tr><td><strong>Red</strong></td><td>Egress abierto (~49 GB a Tor + DNS exfil).</td><td>VPC 3 capas en 2 AZs, NACLs restrictivos TCP/5432 en <code>data</code>, Flow Logs S3+CW, cero SG <code>0.0.0.0/0</code> en 22/3389.</td></tr>
+          <tr><td><strong>Cifrado y Secretos</strong></td><td>CMK compartida; secretos embebidos en código.</td><td>3 CMKs dedicadas (<code>rds</code>/<code>s3</code>/<code>ecs</code>) con rotación anual sin <code>Principal *</code>; Secrets Manager rotación 30d; Gitleaks.</td></tr>
+          <tr><td><strong>Datos &amp; Ley 1581</strong></td><td>PII en texto plano en logs; sin retención forense inmutable.</td><td>Sanitizador PII en todos los niveles de log, RDS Multi-AZ privado <code>ssl=1</code>, S3 Object Lock <code>COMPLIANCE</code> 365d.</td></tr>
+          <tr><td><strong>Detección e IR</strong></td><td>MTTR de 2 horas sin alertas ni playbook.</td><td>CloudTrail + 4 alarmas CIS, Config 6 reglas, GuardDuty + Threat Intel Set, SecurityHub, 4 reglas Sigma y Playbook AWS CLI.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+  </script>
+</body>
+</html>
