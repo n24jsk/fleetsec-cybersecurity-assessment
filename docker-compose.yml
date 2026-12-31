@@ -25,30 +25,13 @@ services:
     networks:
       - fleetsec-net
 
-  # Servicio vulnerable aislado (Entregable 02 - Demo reproducible de PoCs V-01..V-10 + Bonus)
-  fleetsec-vuln:
-    build:
-      context: ./vapt/vulnerable-app
-      dockerfile: Dockerfile
-    container_name: fleetsec-api-vulnerable
+  # Aplicacion vulnerable de referencia oficial (Entregable 02 - Laboratorio VAPT local)
+  # Imagen pinneada (sin :latest) para pruebas controladas del candidato
+  owasp-juice-shop:
+    image: bkimminich/juice-shop:v17.1.1
+    container_name: fleetsec-vapt-lab
     ports:
-      - "3001:3001"
-    environment:
-      PORT: "3001"
-      IMDS_MOCK_URL: "http://imds-mock:8081"
-    depends_on:
-      - imds-mock
-    networks:
-      - fleetsec-net
-
-  # Simulador local de AWS EC2 Instance Metadata Service (IMDSv1) para PoC V-03 SSRF
-  imds-mock:
-    image: node:20.18.1-alpine3.20
-    container_name: fleetsec-imds-mock
-    working_dir: /srv
-    volumes:
-      - ./vapt/vulnerable-app/imds-mock.js:/srv/imds-mock.js:ro
-    command: ["node", "imds-mock.js"]
+      - "3001:3000"
     networks:
       - fleetsec-net
 

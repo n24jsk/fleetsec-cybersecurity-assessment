@@ -230,3 +230,27 @@ test('Bonus V-11: Security headers (Helmet) & strict CORS reject untrusted origi
   assert.ok(res.headers['content-security-policy']);
   assert.ok(res.headers['x-content-type-options']);
 });
+
+test('V-10 Hardcoded Credentials: rejects startup/auth when JWT_SECRET is missing or weak', () => {
+  const { getJwtSecret } = require('../src/security');
+  const original = process.env.JWT_SECRET;
+  try {
+    process.env.JWT_SECRET = 'short';
+    assert.throws(() => getJwtSecret(), /at least 32 characters/);
+    delete process.env.JWT_SECRET;
+    assert.throws(() => getJwtSecret(), /must be set/);
+  } finally {
+    process.env.JWT_SECRET = original;
+  }
+  assert.equal(getJwtSecret(), original);
+});
+
+test('Bonus V-12: Error responses do not leak stack traces or internal file paths', async () => {
+  const res = await request(server, 'GET', '/health', {
+    headers: { Origin: 'https://untrusted.example' }
+  });
+  assert.equal(res.status, 403);
+  assert.ok(res.json.correlationId);
+  assert.doesNotMatch(res.text, /at\s+\w+\s+\(/);
+  assert.doesNotMatch(res.text, /C:\\|\/usr\/src\/app/);
+});
