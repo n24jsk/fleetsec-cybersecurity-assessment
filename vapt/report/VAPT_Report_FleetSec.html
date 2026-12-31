@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Informe VAPT - FleetSec S.A.S.</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; font-size: 10.2pt; line-height: 1.45; margin: 0; }
+    h1 { color: #0f172a; font-size: 20pt; margin: 0 0 6px 0; border-bottom: 3px solid #0284c7; padding-bottom: 8px; }
+    h2 { color: #0369a1; font-size: 13.5pt; margin-top: 18px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+    h3 { color: #0f172a; font-size: 11pt; margin: 12px 0 4px 0; }
+    .meta { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; padding: 10px 14px; border-radius: 4px; margin: 10px 0 14px 0; font-size: 9.5pt; }
+    .kpi-grid { display: flex; gap: 10px; margin: 12px 0; }
+    .kpi { flex: 1; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; text-align: center; background: #f8fafc; }
+    .kpi strong { display: block; font-size: 14pt; margin-bottom: 2px; }
+    .crit { color: #b91c1c; }
+    .high { color: #c2410c; }
+    .med { color: #a16207; }
+    .ok { color: #15803d; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 8.2pt; font-weight: 700; color: #fff; }
+    .b-crit { background: #b91c1c; }
+    .b-high { background: #ea580c; }
+    .b-med { background: #ca8a04; }
+    .b-ok { background: #15803d; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 8.8pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; page-break-inside: avoid; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 6px; }
+    .vector { font-family: Consolas, monospace; font-size: 8.4pt; background: #f1f5f9; padding: 2px 5px; border-radius: 3px; }
+    code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+    .page-break { page-break-before: always; }
+    ul { margin: 5px 0 6px 18px; padding: 0; }
+    li { margin-bottom: 3px; }
+    .footer-note { font-size: 8.4pt; color: #64748b; margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Informe VAPT y Plan de Remediación — FleetSec S.A.S.</h1>
+  <div class="meta">
+    <strong>Alcance:</strong> API de Telemetría y FleetPay (<code>fleetsec-telemetry-api</code>) + Laboratorio de Referencia OWASP Juice Shop<br />
+    <strong>Cumplimiento:</strong> Ley 1581 de 2012 (Colombia) · ISO/IEC 27001:2022 · OWASP Top 10 2021 · CVSS v3.1<br />
+    <strong>Fecha:</strong> 30 de diciembre de 2026 &nbsp;|&nbsp; <strong>Autor:</strong> Julian Samper (<code>n24jsk@gmail.com</code>)
+  </div>
+
+  <h2>1. Resumen Ejecutivo</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><strong class="crit">CRÍTICO</strong>Riesgo Pre-Remediación</div>
+    <div class="kpi"><strong class="ok">BAJO</strong>Riesgo Post-Remediación</div>
+    <div class="kpi"><strong class="ok">12 / 12</strong>Hallazgos Remediados</div>
+    <div class="kpi"><strong class="ok">13 / 13</strong>Tests de Seguridad OK</div>
+  </div>
+  <p>
+    FleetSec S.A.S. opera telemetría en tiempo real para más de <strong>60,000 vehículos</strong> y gestiona datos personales y financieros de conductores sujetos a la <strong>Ley 1581 de 2012</strong>. La evaluación técnica identificó debilidades críticas de inyección de código, autenticación, control de acceso y gestión de secretos que, de materializarse, permitirían la extracción masiva de datos personales, suplantación administrativa e interrupción del servicio.
+  </p>
+  <h3>Top 3 Hallazgos Prioritarios</h3>
+  <ul>
+    <li><strong>V-01 — Inyección SQL (9.8 Crítico):</strong> Búsqueda de vehículos sin parametrización con riesgo de extracción completa de la base de datos de conductores y flotas.</li>
+    <li><strong>V-02 — Autenticación Rota / JWT <code>alg:none</code> (9.1 Crítico):</strong> Validación laxa de tokens que permitía forjar sesiones administrativas sin conocer la clave de firma.</li>
+    <li><strong>V-10 — Credenciales Embebidas (9.0 Crítico):</strong> Secretos en código fuente con impacto directo en compromiso de sesiones y recursos en nube.</li>
+  </ul>
+  <h3>Impacto Regulatorio (Ley 1581 de 2012) y Acción Inmediata</h3>
+  <p>
+    La exposición de cédulas, teléfonos, correos y cuentas bancarias constituye un incidente de seguridad notificable ante la <strong>Superintendencia de Industria y Comercio (SIC) dentro de los 15 días hábiles</strong> siguientes a su detección, con multas de hasta 2,000 SMMLV. <strong>Acción inmediata recomendada:</strong> (1) desplegar la versión endurecida con las 12 remediaciones verificadas, (2) rotar llaves JWT y credenciales de BD hacia AWS Secrets Manager, y (3) activar los quality gates de SAST, SCA, DAST y Gitleaks en el pipeline CI/CD.
+  </p>
+
+  <div class="page-break"></div>
+  <h2>2. Matriz Consolidada de Hallazgos</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Vulnerabilidad</th><th>CWE</th><th>OWASP 2021</th><th>CVSS v3.1</th><th>Estado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>V-01</strong></td><td>SQL Injection</td><td>CWE-89</td><td>A03:2021</td><td><span class="badge b-crit">9.8 CRIT</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-02</strong></td><td>Broken Auth / JWT <code>alg:none</code></td><td>CWE-345</td><td>A07:2021</td><td><span class="badge b-crit">9.1 CRIT</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-03</strong></td><td>Server-Side Request Forgery (SSRF)</td><td>CWE-918</td><td>A10:2021</td><td><span class="badge b-high">8.8 HIGH</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-04</strong></td><td>XML External Entity (XXE)</td><td>CWE-611</td><td>A05:2021</td><td><span class="badge b-high">8.6 HIGH</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-05</strong></td><td>Mass Assignment</td><td>CWE-915</td><td>A01:2021</td><td><span class="badge b-high">8.1 HIGH</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-06</strong></td><td>Path Traversal</td><td>CWE-22</td><td>A01:2021</td><td><span class="badge b-high">7.5 HIGH</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-07</strong></td><td>Missing Rate Limiting</td><td>CWE-307</td><td>A07:2021</td><td><span class="badge b-high">7.5 HIGH</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-08</strong></td><td>Logging de PII (Ley 1581)</td><td>CWE-359</td><td>A09:2021</td><td><span class="badge b-high">7.5 HIGH</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-09</strong></td><td>IDOR</td><td>CWE-639</td><td>A01:2021</td><td><span class="badge b-med">6.5 MED</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-10</strong></td><td>Hardcoded Credentials</td><td>CWE-798</td><td>A07:2021</td><td><span class="badge b-crit">9.0 CRIT</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-11*</strong></td><td>Missing Security Headers &amp; CORS</td><td>CWE-942</td><td>A05:2021</td><td><span class="badge b-high">7.1 HIGH</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+      <tr><td><strong>V-12*</strong></td><td>Stack Trace &amp; Error Leakage</td><td>CWE-209</td><td>A05:2021</td><td><span class="badge b-med">5.3 MED</span></td><td><span class="badge b-ok">REMEDIADO</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Fichas Técnicas por Hallazgo</h2>
+
+  <div class="card">
+    <div class="card-header"><strong>V-01 — SQL Injection (CWE-89 · A03:2021)</strong><span class="badge b-crit">9.8 CRITICAL</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</span> | <strong>Endpoint:</strong> <code>GET /api/v1/vehicles/search?plate=</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Alta / A:Alta. Exposición total de datos de conductores y flotas.</li>
+      <li><strong>Remediación:</strong> Regex estricto de placa + consultas parametrizadas <code>?</code> en <code>app/src/db.js</code> + regla Semgrep <code>fleetsec-sql-template-literal</code>.</li>
+      <li><strong>Prueba dual:</strong> Payload SQLi rechazado (<code>400</code>); placa legítima <code>FSL-101</code> retorna <code>200 OK</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-02 — Broken Auth / JWT alg:none (CWE-345 · A07:2021)</strong><span class="badge b-crit">9.1 CRITICAL</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</span> | <strong>Endpoint:</strong> <code>GET /api/v1/auth/me</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Alta / A:Ninguna. Suplantación de rol <code>admin</code> y acceso global a PII.</li>
+      <li><strong>Remediación:</strong> <code>jwt.verify(..., { algorithms: ['HS256'], issuer, audience })</code> en <code>app/src/security.js</code> + regla Semgrep propia.</li>
+      <li><strong>Prueba dual:</strong> Token forjado <code>alg:none</code> rechazado (<code>401</code>); JWT HS256 válido retorna <code>200 OK</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-03 — Server-Side Request Forgery / SSRF (CWE-918 · A10:2021)</strong><span class="badge b-high">8.8 HIGH</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</span> | <strong>Endpoint:</strong> <code>GET /api/v1/integrations/fetch?url=</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Alta / A:Alta. Acceso a AWS IMDS (<code>169.254.169.254</code>) y robo de credenciales IAM.</li>
+      <li><strong>Remediación:</strong> Allowlist de hosts HTTPS, bloqueo de IPs directas, RFC1918, loopback y <code>169.254.0.0/16</code> en <code>validateOutboundUrl()</code>.</li>
+      <li><strong>Prueba dual:</strong> URL de IMDS bloqueada (<code>400</code>); <code>https://api.fleetsec.local/v1/ping</code> aprobada (<code>200 OK</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-04 — XML External Entity / XXE (CWE-611 · A05:2021)</strong><span class="badge b-high">8.6 HIGH</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N</span> | <strong>Endpoint:</strong> <code>POST /api/v1/telemetry/import-xml</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Ninguna / A:Ninguna. Lectura de archivos locales del servidor.</li>
+      <li><strong>Remediación:</strong> Bloqueo de <code>&lt;!DOCTYPE</code> y <code>&lt;!ENTITY</code> + <code>fast-xml-parser</code> parcheado con <code>processEntities: false</code>.</li>
+      <li><strong>Prueba dual:</strong> XML con DTD/ENTITY rechazado (<code>400</code>); XML GPS válido ingestado (<code>201 Created</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-05 — Mass Assignment (CWE-915 · A01:2021)</strong><span class="badge b-high">8.1 HIGH</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</span> | <strong>Endpoint:</strong> <code>POST /api/v1/users/profile</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Alta / A:Ninguna. Escalación de privilegios a <code>admin</code> vía cuerpo JSON.</li>
+      <li><strong>Remediación:</strong> Validación <code>zod.object(...).strict()</code> permitiendo solo <code>full_name</code> y <code>phone</code>.</li>
+      <li><strong>Prueba dual:</strong> Body con <code>role: "admin"</code> rechazado (<code>400</code>); actualización de nombre retorna <code>200 OK</code> con rol intacto.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-06 — Path Traversal (CWE-22 · A01:2021)</strong><span class="badge b-high">7.5 HIGH</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</span> | <strong>Endpoint:</strong> <code>GET /api/v1/documents/download?file=</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Ninguna / A:Ninguna. Lectura de archivos fuera del directorio de documentos.</li>
+      <li><strong>Remediación:</strong> Regex <code>^[a-zA-Z0-9._-]+$</code>, <code>path.basename</code> y validación de prefijo contra <code>DOCS_DIR</code> en <code>resolveSafeDocumentPath()</code>.</li>
+      <li><strong>Prueba dual:</strong> <code>../../package.json</code> rechazado (<code>400</code>); <code>soat-policy.txt</code> entregado (<code>200 OK</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-07 — Missing Rate Limiting (CWE-307 · A07:2021)</strong><span class="badge b-high">7.5 HIGH</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</span> | <strong>Endpoint:</strong> <code>POST /api/v1/auth/login</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Ninguna / A:Baja. Fuerza bruta y credential stuffing sobre cuentas de conductores.</li>
+      <li><strong>Remediación:</strong> <code>express-rate-limit</code> en login + regla WAF v2 de 1,000 req / 5 min por IP.</li>
+      <li><strong>Prueba dual:</strong> Exceso de intentos bloqueado con <code>429 Too Many Requests</code>; login válido inicial retorna <code>200 OK</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-08 — Logging de PII en Texto Plano (CWE-359 · A09:2021 · Ley 1581)</strong><span class="badge b-high">7.5 HIGH</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</span> | <strong>Componente:</strong> <code>app/src/logger.js</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Ninguna / A:Ninguna. Filtración de cédula, correo, teléfono y cuentas en logs operativos.</li>
+      <li><strong>Remediación:</strong> Sanitizador PII recursivo por claves y regex aplicado en <code>DEBUG</code>, <code>INFO</code>, <code>WARN</code> y <code>ERROR</code> + regla Semgrep propia.</li>
+      <li><strong>Prueba dual:</strong> Test automatizado verifica redacción completa de PII en los 4 niveles sin afectar estructura JSON del log.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-09 — IDOR (CWE-639 · A01:2021)</strong><span class="badge b-med">6.5 MEDIUM</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</span> | <strong>Endpoint:</strong> <code>GET /api/v1/drivers/:id</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Ninguna / A:Ninguna. Consulta no autorizada de datos personales de otros conductores.</li>
+      <li><strong>Remediación:</strong> Control de propiedad estricto (<code>req.user.sub === id || role === 'admin'</code>).</li>
+      <li><strong>Prueba dual:</strong> <code>driver1</code> accediendo a <code>/drivers/2</code> recibe <code>403 Forbidden</code>; <code>/drivers/1</code> retorna <code>200 OK</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-10 — Hardcoded Credentials (CWE-798 · A07:2021)</strong><span class="badge b-crit">9.0 CRITICAL</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</span> | <strong>Componente:</strong> <code>app/src/security.js</code></div>
+    <ul>
+      <li><strong>Impacto C/I/D + Ley 1581:</strong> C:Alta / I:Alta / A:Alta. Compromiso total de firma JWT y secretos en repositorio.</li>
+      <li><strong>Remediación:</strong> Migración obligatoria a <code>process.env.JWT_SECRET</code> (≥32 chars) desde AWS Secrets Manager + bloqueo Gitleaks pre-commit/CI.</li>
+      <li><strong>Prueba dual:</strong> Arranque/firma falla sin variable válida; funciona con secreto seguro inyectado por entorno.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-11 (Bonus) — Missing Security Headers &amp; Permissive CORS (CWE-942 · A05:2021)</strong><span class="badge b-high">7.1 HIGH</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N</span> | <strong>Componente:</strong> <code>app/src/app.js</code></div>
+    <ul>
+      <li><strong>Remediación:</strong> <code>helmet()</code> (CSP, HSTS, X-Content-Type-Options), desactivación de <code>X-Powered-By</code> y CORS con allowlist estricto.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>V-12 (Bonus) — Stack Trace &amp; Verbose Error Leakage (CWE-209 · A05:2021)</strong><span class="badge b-med">5.3 MEDIUM</span></div>
+    <div><strong>Vector:</strong> <span class="vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</span> | <strong>Componente:</strong> <code>app/src/app.js</code></div>
+    <ul>
+      <li><strong>Remediación:</strong> Manejador centralizado de errores con <code>correlationId</code> UUIDv4, sin rutas internas ni stack traces.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+  <h2>4. Mapa de Superficie de Ataque</h2>
+  <table>
+    <thead>
+      <tr><th>Método</th><th>Ruta</th><th>Autenticación</th><th>Exposición PII</th><th>Controles Aplicados</th><th>Estado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/health</code></td><td>Pública</td><td>No</td><td>Helmet, CORS estricto</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>GET</td><td><code>/openapi.json</code></td><td>Pública (Staging)</td><td>No</td><td>Contrato OpenAPI 3.0 para ZAP</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/login</code></td><td>Pública</td><td>Sí (Logs)</td><td>Rate limit, bcrypt, PII sanitizer, env JWT</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>GET</td><td><code>/api/v1/auth/me</code></td><td>Bearer JWT</td><td>Claims</td><td>HS256 estricto, iss/aud</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>GET</td><td><code>/api/v1/vehicles/search</code></td><td>Bearer JWT</td><td>Telemetría</td><td>Regex placa + SQL parametrizado</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>GET</td><td><code>/api/v1/integrations/fetch</code></td><td>Bearer JWT</td><td>Red/IMDS</td><td>HTTPS + host allowlist + bloqueo IP privada</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>POST</td><td><code>/api/v1/telemetry/import-xml</code></td><td>Bearer JWT</td><td>GPS</td><td>Bloqueo DTD/ENTITY + parser seguro</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>POST</td><td><code>/api/v1/users/profile</code></td><td>Bearer JWT</td><td>Perfil</td><td>Zod strict allowlist</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>GET</td><td><code>/api/v1/documents/download</code></td><td>Bearer JWT</td><td>Docs SOAT</td><td>Regex + basename + dir confinement</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+      <tr><td>GET</td><td><code>/api/v1/drivers/:id</code></td><td>Bearer JWT</td><td>Sí (Ley 1581)</td><td>Ownership check + PII sanitizer</td><td><span class="badge b-ok">HARDENED</span></td></tr>
+    </tbody>
+  </table>
+  <p class="footer-note">
+    Evidencia de pruebas automatizadas ejecutadas sobre <code>fleetsec-telemetry-api</code>: 13/13 tests aprobados (<code>npm test</code>) · <code>npm audit --omit=dev</code>: 0 vulnerabilidades.
+  </p>
+</body>
+</html>
