@@ -1,0 +1,6 @@
+# Intentional VAPT vulnerable lab target and PoC exploit scripts
+# Rationale: Kept isolated for reproducible VAPT demonstration (Entregable 02)
+# Reviewed: 2026-12-30 | Owner: Julian Samper (@n24jsk)
+vapt/vulnerable-app/
+vapt/pocs/
+node_modules/

@@ -1,0 +1,25 @@
+title = "FleetSec Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "fleetsec-jwt-token"
+description = "Hardcoded JWT token"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'''
+tags = ["key", "JWT"]
+
+[[rules]]
+id = "fleetsec-db-connection-string"
+description = "Database connection string with embedded password"
+regex = '''(?i)(postgres|postgresql|mysql|mongodb|redis)://[^:\s]+:[^@\s]{4,}@[^\s'"]+'''
+tags = ["database", "credentials"]
+
+[allowlist]
+description = "Allowlist intentional VAPT vulnerable fixtures and test examples"
+paths = [
+  '''^vapt/pocs/''',
+  '''^vapt/remediation-tests/''',
+  '''^vapt/report/''',
+  '''\.env\.example$'''
+]
