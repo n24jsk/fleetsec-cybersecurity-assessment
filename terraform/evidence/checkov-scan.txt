@@ -1,0 +1,360 @@
+2026-12-31T03:29:03.2448981Z Note: You didn't use the -out option to save this plan, so Terraform can't
+2026-12-31T03:29:03.2449183Z guarantee to take exactly these actions if you run "terraform apply" now.
+2026-12-31T03:29:03.2591401Z ##[group]Run bridgecrewio/checkov-action@v12
+2026-12-31T03:29:03.2591674Z with:
+2026-12-31T03:29:03.2591791Z   directory: terraform/
+2026-12-31T03:29:03.2591901Z   framework: terraform
+2026-12-31T03:29:03.2592245Z   check: CKV_AWS_24,CKV_AWS_25,CKV_AWS_23,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_145,CKV_AWS_17,CKV_AWS_16,CKV_AWS_7,CKV_AWS_35,CKV_AWS_67
+2026-12-31T03:29:03.2592342Z   output_format: cli
+2026-12-31T03:29:03.2592447Z   soft_fail: false
+2026-12-31T03:29:03.2592545Z   log_level: WARNING
+2026-12-31T03:29:03.2592652Z   container_user: 0
+2026-12-31T03:29:03.2592835Z env:
+2026-12-31T03:29:03.2593275Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/39d5c5d9-a2b7-4b4e-8d9c-9bdeb9f870b5
+2026-12-31T03:29:03.2593393Z ##[endgroup]
+2026-12-31T03:29:03.2778221Z ##[command]/usr/bin/docker run --name ghcriobridgecrewiocheckov3420_232baa --label 89e2d2 --workdir /github/workspace --rm -e "TERRAFORM_CLI_PATH" -e "INPUT_DIRECTORY" -e "INPUT_FRAMEWORK" -e "INPUT_CHECK" -e "INPUT_OUTPUT_FORMAT" -e "INPUT_SOFT_FAIL" -e "INPUT_FILE" -e "INPUT_SKIP_CHECK" -e "INPUT_COMPACT" -e "INPUT_QUIET" -e "INPUT_API-KEY" -e "INPUT_OUTPUT_BC_IDS" -e "INPUT_USE_ENFORCEMENT_RULES" -e "INPUT_SKIP_RESULTS_UPLOAD" -e "INPUT_SKIP_FRAMEWORK" -e "INPUT_EXTERNAL_CHECKS_DIRS" -e "INPUT_EXTERNAL_CHECKS_REPOS" -e "INPUT_OUTPUT_FILE_PATH" -e "INPUT_DOWNLOAD_EXTERNAL_MODULES" -e "INPUT_ENABLE_SECRETS_SCAN_ALL_FILES" -e "INPUT_LOG_LEVEL" -e "INPUT_CONFIG_FILE" -e "INPUT_BASELINE" -e "INPUT_SOFT_FAIL_ON" -e "INPUT_HARD_FAIL_ON" -e "INPUT_CONTAINER_USER" -e "INPUT_DOCKER_IMAGE" -e "INPUT_DOCKERFILE_PATH" -e "INPUT_VAR_FILE" -e "INPUT_GITHUB_PAT" -e "INPUT_TFC_TOKEN" -e "INPUT_TF_REGISTRY_TOKEN" -e "INPUT_CKV_VALIDATE_SECRETS" -e "INPUT_VCS_BASE_URL" -e "INPUT_VCS_USERNAME" -e "INPUT_VCS_TOKEN" -e "INPUT_BITBUCKET_TOKEN" -e "INPUT_BITBUCKET_APP_PASSWORD" -e "INPUT_BITBUCKET_USERNAME" -e "INPUT_REPO_ROOT_FOR_PLAN_ENRICHMENT" -e "INPUT_DEEP_ANALYSIS" -e "INPUT_POLICY_METADATA_FILTER" -e "INPUT_POLICY_METADATA_FILTER_EXCEPTION" -e "INPUT_SKIP_PATH" -e "INPUT_SKIP_CVE_PACKAGE" -e "INPUT_SKIP_DOWNLOAD" -e "INPUT_PRISMA-API-URL" -e "API_KEY_VARIABLE" -e "GITHUB_PAT" -e "TFC_TOKEN" -e "TF_REGISTRY_TOKEN" -e "VCS_USERNAME" -e "VCS_BASE_URL" -e "VCS_TOKEN" -e "BITBUCKET_TOKEN" -e "BITBUCKET_USERNAME" -e "BITBUCKET_APP_PASSWORD" -e "PRISMA_API_URL" -e "CKV_VALIDATE_SECRETS" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/fleetsec-cybersecurity-assessment/fleetsec-cybersecurity-assessment":"/github/workspace" ghcr.io/bridgecrewio/checkov:3.4.20  "" "terraform/" "CKV_AWS_24,CKV_AWS_25,CKV_AWS_23,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_145,CKV_AWS_17,CKV_AWS_16,CKV_AWS_7,CKV_AWS_35,CKV_AWS_67" "" "" "" "false" "" "" "" "terraform" "" "" "" "cli" "" "" "" "WARNING" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "--user 0"
+2026-12-31T03:29:07.1618302Z running checkov on directory: terraform/
+2026-12-31T03:29:07.1649275Z BC_FROM_BRANCH=main
+2026-12-31T03:29:07.1649645Z BC_TO_BRANCH=
+2026-12-31T03:29:07.1665446Z BC_PR_ID=main
+2026-12-31T03:29:07.1666382Z BC_PR_URL=https://github.com/n24jsk/fleetsec-cybersecurity-assessment/pull/main
+2026-12-31T03:29:07.1667359Z BC_COMMIT_HASH=b935e868d00e2786e4058bc10a10230f4033a760
+2026-12-31T03:29:07.1668423Z BC_COMMIT_URL=https://github.com/n24jsk/fleetsec-cybersecurity-assessment/commit/b935e868d00e2786e4058bc10a10230f4033a760
+2026-12-31T03:29:07.1669371Z BC_AUTHOR_NAME=n24jsk
+2026-12-31T03:29:07.1669891Z BC_AUTHOR_URL=https://github.com/n24jsk
+2026-12-31T03:29:07.1670414Z BC_RUN_ID=3
+2026-12-31T03:29:07.1671081Z BC_RUN_URL=https://github.com/n24jsk/fleetsec-cybersecurity-assessment/actions/runs/52894077200
+2026-12-31T03:29:07.1671850Z BC_REPOSITORY_URL=https://github.com/n24jsk/fleetsec-cybersecurity-assessment
+2026-12-31T03:29:07.1673010Z checkov -d terraform/ --framework terraform --check CKV_AWS_24 --check CKV_AWS_25 --check CKV_AWS_23 --check CKV_AWS_19 --check CKV_AWS_20 --check CKV_AWS_21 --check CKV_AWS_145 --check CKV_AWS_17 --check CKV_AWS_16 --check CKV_AWS_7 --check CKV_AWS_35 --check CKV_AWS_67 --output cli
+2026-12-31T03:29:11.5879286Z 
+2026-12-31T03:29:11.5879927Z        _               _
+2026-12-31T03:29:11.5880468Z    ___| |__   ___  ___| | _______   __
+2026-12-31T03:29:11.5881033Z   / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+2026-12-31T03:29:11.5881490Z  | (__| | | |  __/ (__|   < (_) \ V /
+2026-12-31T03:29:11.5881962Z   \___|_| |_|\___|\___|_|\_\___/ \_/
+2026-12-31T03:29:11.5882413Z 
+2026-12-31T03:29:11.5883029Z By Prisma Cloud | version: 3.4.20 
+2026-12-31T03:29:11.5884018Z 
+2026-12-31T03:29:11.5884181Z terraform scan results:
+2026-12-31T03:29:11.5884397Z 
+2026-12-31T03:29:11.5884658Z Passed checks: 28, Failed checks: 0, Skipped checks: 0
+2026-12-31T03:29:11.5885006Z 
+2026-12-31T03:29:11.5891382Z Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+2026-12-31T03:29:11.5891946Z 	PASSED for resource: module.security_baseline.aws_kms_key.cmk["ecs"]
+2026-12-31T03:29:11.5892367Z 	File: /modules/security-baseline/kms.tf:88-100
+2026-12-31T03:29:11.5892693Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5893502Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+2026-12-31T03:29:11.5894151Z Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+2026-12-31T03:29:11.5894600Z 	PASSED for resource: module.security_baseline.aws_kms_key.cmk["rds"]
+2026-12-31T03:29:11.5894989Z 	File: /modules/security-baseline/kms.tf:88-100
+2026-12-31T03:29:11.5895308Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5895850Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+2026-12-31T03:29:11.5896454Z Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+2026-12-31T03:29:11.5897050Z 	PASSED for resource: module.security_baseline.aws_kms_key.cmk["s3"]
+2026-12-31T03:29:11.5897552Z 	File: /modules/security-baseline/kms.tf:88-100
+2026-12-31T03:29:11.5897991Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5898730Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+2026-12-31T03:29:11.5899665Z Check: CKV_AWS_35: "Ensure CloudTrail logs are encrypted at rest using KMS CMKs"
+2026-12-31T03:29:11.5900248Z 	PASSED for resource: module.security_baseline.aws_cloudtrail.org_trail
+2026-12-31T03:29:11.5900660Z 	File: /modules/security-baseline/monitoring.tf:61-83
+2026-12-31T03:29:11.5900986Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5901909Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-7
+2026-12-31T03:29:11.5902496Z Check: CKV_AWS_67: "Ensure CloudTrail is enabled in all Regions"
+2026-12-31T03:29:11.5903040Z 	PASSED for resource: module.security_baseline.aws_cloudtrail.org_trail
+2026-12-31T03:29:11.5903831Z 	File: /modules/security-baseline/monitoring.tf:61-83
+2026-12-31T03:29:11.5904275Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5904989Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-1
+2026-12-31T03:29:11.5905962Z Check: CKV_AWS_17: "Ensure all data stored in RDS is not publicly accessible"
+2026-12-31T03:29:11.5906665Z 	PASSED for resource: module.security_baseline.aws_db_instance.fleetsec
+2026-12-31T03:29:11.5907336Z 	File: /modules/security-baseline/rds.tf:39-75
+2026-12-31T03:29:11.5907825Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5908659Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-2
+2026-12-31T03:29:11.5909698Z Check: CKV_AWS_16: "Ensure all data stored in the RDS is securely encrypted at rest"
+2026-12-31T03:29:11.5910319Z 	PASSED for resource: module.security_baseline.aws_db_instance.fleetsec
+2026-12-31T03:29:11.5910854Z 	File: /modules/security-baseline/rds.tf:39-75
+2026-12-31T03:29:11.5911282Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5911784Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-4
+2026-12-31T03:29:11.5912689Z Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+2026-12-31T03:29:11.5914504Z 	PASSED for resource: module.security_baseline.aws_security_group.alb
+2026-12-31T03:29:11.5915008Z 	File: /modules/security-baseline/vpc.tf:99-129
+2026-12-31T03:29:11.5915411Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5916359Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+2026-12-31T03:29:11.5917419Z Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+2026-12-31T03:29:11.5918071Z 	PASSED for resource: module.security_baseline.aws_security_group.alb
+2026-12-31T03:29:11.5918620Z 	File: /modules/security-baseline/vpc.tf:99-129
+2026-12-31T03:29:11.5919071Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5919830Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+2026-12-31T03:29:11.5920767Z Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+2026-12-31T03:29:11.5921357Z 	PASSED for resource: module.security_baseline.aws_security_group.alb
+2026-12-31T03:29:11.5921883Z 	File: /modules/security-baseline/vpc.tf:99-129
+2026-12-31T03:29:11.5922293Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5923058Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+2026-12-31T03:29:11.5924189Z Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+2026-12-31T03:29:11.5924915Z 	PASSED for resource: module.security_baseline.aws_security_group.app
+2026-12-31T03:29:11.5925475Z 	File: /modules/security-baseline/vpc.tf:132-146
+2026-12-31T03:29:11.5925909Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5926792Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+2026-12-31T03:29:11.5927816Z Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+2026-12-31T03:29:11.5928512Z 	PASSED for resource: module.security_baseline.aws_security_group.app
+2026-12-31T03:29:11.5929131Z 	File: /modules/security-baseline/vpc.tf:132-146
+2026-12-31T03:29:11.5929601Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5930601Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+2026-12-31T03:29:11.5931272Z Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+2026-12-31T03:29:11.5931854Z 	PASSED for resource: module.security_baseline.aws_security_group.app
+2026-12-31T03:29:11.5932259Z 	File: /modules/security-baseline/vpc.tf:132-146
+2026-12-31T03:29:11.5932594Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5933570Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+2026-12-31T03:29:11.5934615Z Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+2026-12-31T03:29:11.5935455Z 	PASSED for resource: module.security_baseline.aws_security_group_rule.app_ingress_from_alb
+2026-12-31T03:29:11.5936212Z 	File: /modules/security-baseline/vpc.tf:148-156
+2026-12-31T03:29:11.5936719Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5937647Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+2026-12-31T03:29:11.5938790Z Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+2026-12-31T03:29:11.5939718Z 	PASSED for resource: module.security_baseline.aws_security_group_rule.app_ingress_from_alb
+2026-12-31T03:29:11.5940322Z 	File: /modules/security-baseline/vpc.tf:148-156
+2026-12-31T03:29:11.5940708Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5941323Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+2026-12-31T03:29:11.5941964Z Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+2026-12-31T03:29:11.5942472Z 	PASSED for resource: module.security_baseline.aws_security_group_rule.app_ingress_from_alb
+2026-12-31T03:29:11.5942923Z 	File: /modules/security-baseline/vpc.tf:148-156
+2026-12-31T03:29:11.5943671Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5944517Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+2026-12-31T03:29:11.5945441Z Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+2026-12-31T03:29:11.5945954Z 	PASSED for resource: module.security_baseline.aws_security_group_rule.app_egress_to_rds
+2026-12-31T03:29:11.5946396Z 	File: /modules/security-baseline/vpc.tf:158-166
+2026-12-31T03:29:11.5946705Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5947334Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+2026-12-31T03:29:11.5948460Z Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+2026-12-31T03:29:11.5949243Z 	PASSED for resource: module.security_baseline.aws_security_group.rds
+2026-12-31T03:29:11.5949875Z 	File: /modules/security-baseline/vpc.tf:169-183
+2026-12-31T03:29:11.5950373Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5951392Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+2026-12-31T03:29:11.5952466Z Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+2026-12-31T03:29:11.5952967Z 	PASSED for resource: module.security_baseline.aws_security_group.rds
+2026-12-31T03:29:11.5953680Z 	File: /modules/security-baseline/vpc.tf:169-183
+2026-12-31T03:29:11.5953992Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5954750Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+2026-12-31T03:29:11.5955460Z Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+2026-12-31T03:29:11.5955913Z 	PASSED for resource: module.security_baseline.aws_security_group.rds
+2026-12-31T03:29:11.5956294Z 	File: /modules/security-baseline/vpc.tf:169-183
+2026-12-31T03:29:11.5956603Z 	Calling File: /envs/prod/main.tf:23-35
+2026-12-31T03:29:11.5957561Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+2026-12-31T03:29:11.5958480Z Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+2026-12-31T03:29:11.5958964Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+2026-12-31T03:29:11.5959381Z 	File: /modules/security-baseline/s3.tf:14-17
+2026-12-31T03:29:11.5960059Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+2026-12-31T03:29:11.5960879Z Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+2026-12-31T03:29:11.5961348Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+2026-12-31T03:29:11.5961732Z 	File: /modules/security-baseline/s3.tf:72-76
+2026-12-31T03:29:11.5962418Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+2026-12-31T03:29:11.5963743Z Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+2026-12-31T03:29:11.5964474Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+2026-12-31T03:29:11.5964913Z 	File: /modules/security-baseline/s3.tf:14-17
+2026-12-31T03:29:11.5965843Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+2026-12-31T03:29:11.5966857Z Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+2026-12-31T03:29:11.5967370Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+2026-12-31T03:29:11.5967793Z 	File: /modules/security-baseline/s3.tf:72-76
+2026-12-31T03:29:11.5968595Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+2026-12-31T03:29:11.5969605Z Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+2026-12-31T03:29:11.5970307Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+2026-12-31T03:29:11.5970801Z 	File: /modules/security-baseline/s3.tf:14-17
+2026-12-31T03:29:11.5971402Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+2026-12-31T03:29:11.5972137Z Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+2026-12-31T03:29:11.5972726Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+2026-12-31T03:29:11.5974814Z 	File: /modules/security-baseline/s3.tf:72-76
+2026-12-31T03:29:11.5975445Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+2026-12-31T03:29:11.5976267Z Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+2026-12-31T03:29:11.5976767Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+2026-12-31T03:29:11.5977167Z 	File: /modules/security-baseline/s3.tf:14-17
+2026-12-31T03:29:11.5977767Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+2026-12-31T03:29:11.5978468Z Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+2026-12-31T03:29:11.5978967Z 	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+2026-12-31T03:29:11.5979354Z 	File: /modules/security-baseline/s3.tf:72-76
+2026-12-31T03:29:11.5979880Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+2026-12-31T03:29:11.7224342Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T03:29:11.7224662Z with:
+2026-12-31T03:29:11.7224907Z   name: terraform-validation-evidence
+2026-12-31T03:29:11.7225211Z   path: terraform/evidence/
+2026-12-31T03:29:11.7225476Z   retention-days: 30
+2026-12-31T03:29:11.7225729Z   if-no-files-found: warn
+2026-12-31T03:29:11.7225985Z   compression-level: 6
+2026-12-31T03:29:11.7226377Z   overwrite: false
+2026-12-31T03:29:11.7226618Z   include-hidden-files: false
+2026-12-31T03:29:11.7226876Z env:
+2026-12-31T03:29:11.7227218Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/39d5c5d9-a2b7-4b4e-8d9c-9bdeb9f870b5
+2026-12-31T03:29:11.7257525Z   CHECKOV_RESULTS: 
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.20 
+
+terraform scan results:
+
+Passed checks: 28, Failed checks: 0, Skipped checks: 0
+
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.security_baseline.aws_kms_key.cmk["ecs"]
+	File: /modules/security-baseline/kms.tf:88-100
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.security_baseline.aws_kms_key.cmk["rds"]
+	File: /modules/security-baseline/kms.tf:88-100
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.security_baseline.aws_kms_key.cmk["s3"]
+	File: /modules/security-baseline/kms.tf:88-100
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+Check: CKV_AWS_35: "Ensure CloudTrail logs are encrypted at rest using KMS CMKs"
+	PASSED for resource: module.security_baseline.aws_cloudtrail.org_trail
+	File: /modules/security-baseline/monitoring.tf:61-83
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-7
+Check: CKV_AWS_67: "Ensure CloudTrail is enabled in all Regions"
+	PASSED for resource: module.security_baseline.aws_cloudtrail.org_trail
+	File: /modules/security-baseline/monitoring.tf:61-83
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-1
+Check: CKV_AWS_17: "Ensure all data stored in RDS is not publicly accessible"
+	PASSED for resource: module.security_baseline.aws_db_instance.fleetsec
+	File: /modules/security-baseline/rds.tf:39-75
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-2
+Check: CKV_AWS_16: "Ensure all data stored in the RDS is securely encrypted at rest"
+	PASSED for resource: module.security_baseline.aws_db_instance.fleetsec
+	File: /modules/security-baseline/rds.tf:39-75
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-4
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: module.security_baseline.aws_security_group.alb
+	File: /modules/security-baseline/vpc.tf:99-129
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: module.security_baseline.aws_security_group.alb
+	File: /modules/security-baseline/vpc.tf:99-129
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: module.security_baseline.aws_security_group.alb
+	File: /modules/security-baseline/vpc.tf:99-129
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: module.security_baseline.aws_security_group.app
+	File: /modules/security-baseline/vpc.tf:132-146
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: module.security_baseline.aws_security_group.app
+	File: /modules/security-baseline/vpc.tf:132-146
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: module.security_baseline.aws_security_group.app
+	File: /modules/security-baseline/vpc.tf:132-146
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: module.security_baseline.aws_security_group_rule.app_ingress_from_alb
+	File: /modules/security-baseline/vpc.tf:148-156
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: module.security_baseline.aws_security_group_rule.app_ingress_from_alb
+	File: /modules/security-baseline/vpc.tf:148-156
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: module.security_baseline.aws_security_group_rule.app_ingress_from_alb
+	File: /modules/security-baseline/vpc.tf:148-156
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: module.security_baseline.aws_security_group_rule.app_egress_to_rds
+	File: /modules/security-baseline/vpc.tf:158-166
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: module.security_baseline.aws_security_group.rds
+	File: /modules/security-baseline/vpc.tf:169-183
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: module.security_baseline.aws_security_group.rds
+	File: /modules/security-baseline/vpc.tf:169-183
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: module.security_baseline.aws_security_group.rds
+	File: /modules/security-baseline/vpc.tf:169-183
+	Calling File: /envs/prod/main.tf:23-35
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+	File: /modules/security-baseline/s3.tf:14-17
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+	File: /modules/security-baseline/s3.tf:72-76
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+	File: /modules/security-baseline/s3.tf:14-17
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+	File: /modules/security-baseline/s3.tf:72-76
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+	File: /modules/security-baseline/s3.tf:14-17
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+	File: /modules/security-baseline/s3.tf:72-76
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.telemetry_data
+	File: /modules/security-baseline/s3.tf:14-17
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.audit_logs
+	File: /modules/security-baseline/s3.tf:72-76
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+2026-12-31T03:29:11.7288533Z ##[endgroup]
+2026-12-31T03:29:11.8953694Z (node:2656) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T03:29:11.8954372Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T03:29:11.9045615Z With the provided path, there will be 2 files uploaded
+2026-12-31T03:29:11.9050440Z Artifact name is valid!
+2026-12-31T03:29:11.9051963Z Root directory input is valid!
+2026-12-31T03:29:12.2990685Z Beginning upload of artifact content to blob storage
+2026-12-31T03:29:12.3220030Z (node:2656) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T03:29:12.5946456Z Uploaded bytes 11646
+2026-12-31T03:29:12.6691845Z Finished uploading artifact content to blob storage!
+2026-12-31T03:29:12.6692990Z SHA256 digest of uploaded artifact zip is f40b2d63f3a7ef6338be953c8c1c6132e56dec3d26dd696bb6feb361f6907ce2
+2026-12-31T03:29:12.6694012Z Finalizing artifact upload
+2026-12-31T03:29:13.0461149Z Artifact terraform-validation-evidence.zip successfully finalized. Artifact ID 18300905536
+2026-12-31T03:29:13.0461992Z Artifact terraform-validation-evidence has been successfully uploaded! Final size is 11646 bytes. Artifact ID is 18300905536
+2026-12-31T03:29:13.0464594Z Artifact download URL: https://github.com/n24jsk/fleetsec-cybersecurity-assessment/actions/runs/52894077200/artifacts/18300905536
+2026-12-31T03:29:13.0647215Z Post job cleanup.
+2026-12-31T03:29:13.1526726Z [command]/usr/bin/git version
+2026-12-31T03:29:13.1575313Z git version 2.56.1
+2026-12-31T03:29:13.1648328Z Temporarily overriding HOME='/home/runner/work/_temp/e05157e4-0112-4c12-86c6-a944ecdbe5c0' before making global git config changes
+2026-12-31T03:29:13.1649573Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T03:29:13.1654688Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fleetsec-cybersecurity-assessment/fleetsec-cybersecurity-assessment
+2026-12-31T03:29:13.1669726Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T03:29:13.1706253Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T03:29:13.1987566Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T03:29:13.2018593Z http.https://github.com/.extraheader
+2026-12-31T03:29:13.2031543Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T03:29:13.2077097Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T03:29:13.2334410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T03:29:13.2371805Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T03:29:13.2835732Z Cleaning up orphan processes
+2026-12-31T03:29:13.3160640Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
