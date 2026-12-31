@@ -1,0 +1,167 @@
+openapi: 3.0.3
+info:
+  title: FleetSec Telemetry & FleetPay API
+  version: 1.0.0
+  description: Hardened REST API for fleet telemetry, driver compliance documents, and FleetPay profiles.
+servers:
+  - url: http://localhost:3000
+    description: Local / Staging DAST target
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /health:
+    get:
+      summary: Service health check
+      responses:
+        '200':
+          description: Service healthy
+  /api/v1/auth/login:
+    post:
+      summary: Authenticate user and issue HS256 JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  example: driver1
+                password:
+                  type: string
+                  example: DriverPass#2026!
+      responses:
+        '200':
+          description: JWT issued
+        '401':
+          description: Invalid credentials
+        '429':
+          description: Rate limit exceeded
+  /api/v1/auth/me:
+    get:
+      summary: Return current authenticated user claims
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Authenticated claims
+        '401':
+          description: Unauthorized
+  /api/v1/vehicles/search:
+    get:
+      summary: Search vehicles by plate
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: plate
+          in: query
+          required: true
+          schema:
+            type: string
+            example: FSL-101
+      responses:
+        '200':
+          description: Matching vehicles
+        '400':
+          description: Invalid plate format
+  /api/v1/integrations/fetch:
+    get:
+      summary: Validate outbound webhook URL against allowlist
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: url
+          in: query
+          required: true
+          schema:
+            type: string
+            example: https://api.fleetsec.local/v1/ping
+      responses:
+        '200':
+          description: URL validated
+        '400':
+          description: Disallowed or internal URL blocked
+  /api/v1/telemetry/import-xml:
+    post:
+      summary: Import GPS telemetry batch in XML format
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/xml:
+            schema:
+              type: string
+              example: "<telemetry><plate>FSL-101</plate><lat>4.711</lat><lng>-74.0721</lng><speed>55</speed></telemetry>"
+      responses:
+        '201':
+          description: Telemetry ingested
+        '400':
+          description: Invalid XML or DTD/XXE rejected
+  /api/v1/users/profile:
+    post:
+      summary: Update allowed user profile fields
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                full_name:
+                  type: string
+                  example: Andres Gomez
+                phone:
+                  type: string
+                  example: "+57 3104567890"
+      responses:
+        '200':
+          description: Profile updated
+        '400':
+          description: Unapproved fields rejected
+  /api/v1/documents/download:
+    get:
+      summary: Download driver compliance document
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: file
+          in: query
+          required: true
+          schema:
+            type: string
+            example: soat-policy.txt
+      responses:
+        '200':
+          description: Document content
+        '400':
+          description: Invalid filename or traversal rejected
+        '404':
+          description: Document not found
+  /api/v1/drivers/{id}:
+    get:
+      summary: Retrieve driver profile (owner or admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Driver profile
+        '403':
+          description: Forbidden (IDOR blocked)
+        '404':
+          description: Driver not found
