@@ -1,0 +1,14 @@
+# Mapeo MITRE ATT&CK v14 — Incidente FleetSec S.A.S.
+
+Se mapean **8 técnicas** de MITRE ATT&CK v14 (superando el mínimo requerido de 6), vinculando cada evento de la línea de tiempo con su control de mitigación arquitectónico y operativo.
+
+| # | ID Técnica | Táctica | Nombre de Técnica | Manifestación en el Incidente | Control de Mitigación (Implementado en IaC / App) |
+|---|---|---|---|---|---|
+| 1 | **T1078.004** | Initial Access / Persistence | Valid Accounts: Cloud Accounts | `T+00:00` — Acceso exitoso a la consola AWS con credenciales comprometidas desde `185.220.101.22` (Tor). | Eliminar llaves estáticas, exigir SSO federado + MFA hardware, bloquear Tor/países no autorizados y alertas GuardDuty HIGH+ a SNS. |
+| 2 | **T1090.003** | Command and Control | Proxy: Multi-hop Proxy (Tor) | `T+00:00` y `T+01:10` — Uso de nodo de salida Tor `185.220.101.22` para ocultar origen del atacante y recibir tráfico exfiltrado. | WAF v2 Geo-Restriction (`CO/PE/US`), Threat Intel Set en GuardDuty y bloqueo de nodos Tor en perímetro. |
+| 3 | **T1136.003** | Persistence | Create Account: Cloud Account / Login Profile | `T+00:15` — Ejecución de `iam:CreateLoginProfile` sobre la cuenta de servicio `svc-monitoring` para habilitar acceso interactivo a consola. | Prohibir `CreateLoginProfile` vía SCP en cuentas de servicio y migrar workloads a IAM Roles efímeros. |
+| 4 | **T1098.003** | Privilege Escalation / Persistence | Account Manipulation: Additional Cloud Roles | `T+00:22` — `iam:AttachUserPolicy` adjuntando `AdministratorAccess` sobre `svc-monitoring`. | Permission Boundaries en IAM, mínimo privilegio en Terraform (`iam.tf`), CloudWatch Alarm CIS 4.4 y Regla Sigma 01. |
+| 5 | **T1530** | Collection | Data from Cloud Storage | `T+00:35` — `s3:GetObject × 387` en `8 min` descargando `45.7 GB` del bucket `fleetpay-prod-drivers`. | Políticas S3 restringidas a VPC Endpoint + IAM Role exacto, KMS key policy estricta (`kms.tf`) y Regla Sigma 04 (bulk GetObject). |
+| 6 | **T1525** | Persistence | Implant Internal Image | `T+01:40` — `ecs:RegisterTaskDefinition` con imagen externa no confiable `docker.io/attacker/exfil:latest` en producción. | Restringir ECS vía SCP/IAM a pull exclusivo desde ECR privado firmado, prohibir `:latest` en pipeline CI/CD y escaneo Trivy Image. |
+| 7 | **T1562.008** | Defense Evasion | Impair Defenses: Disable or Modify Cloud Logs | `T+01:45` — Intento de `cloudtrail:DeleteTrail` (bloqueado por SCP) para borrar evidencia forense. | Mantener SCP anti-tampering, S3 Object Lock `COMPLIANCE` (`s3.tf`), CloudTrail log validation y Regla Sigma 02 (`CRITICAL`). |
+| 8 | **T1048.001 / T1048.003** | Exfiltration | Exfiltration Over Alternative Protocol (HTTPS / DNS) | `T+01:10` (`~49 GB` por TCP/443 a Tor) y `T+01:50` (`Trojan:EC2/DNSDataExfiltration` en `i-0abc1234def56789`). | Egress filtering estricto en VPC/NAT/DNS Firewall, VPC Flow Logs hacia S3+CloudWatch y GuardDuty Malware/DNS detection. |
