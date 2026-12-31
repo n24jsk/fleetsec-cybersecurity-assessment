@@ -1,0 +1,59 @@
+env:
+  contexts:
+    - name: "FleetSec-Staging-API"
+      urls:
+        - "http://127.0.0.1:3000"
+      includePaths:
+        - "http://127.0.0.1:3000/.*"
+      excludePaths: []
+      authentication:
+        method: "manual"
+      sessionManagement:
+        method: "headers"
+        parameters:
+          Authorization: "Bearer ${ZAP_BEARER_TOKEN}"
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: replacer
+    parameters:
+      deleteAllRules: true
+    rules:
+      - description: "Inject Bearer JWT for Authenticated DAST"
+        matchType: "req_header"
+        matchString: "Authorization"
+        replacementString: "Bearer ${ZAP_BEARER_TOKEN}"
+        initiators: [1, 2, 3, 4, 5, 6]
+
+  - type: openapi
+    parameters:
+      apiUrl: "http://127.0.0.1:3000/openapi.json"
+      targetUrl: "http://127.0.0.1:3000"
+      context: "FleetSec-Staging-API"
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+
+  - type: activeScan
+    parameters:
+      context: "FleetSec-Staging-API"
+      policy: "API-minimal"
+      maxRuleDurationInMins: 1
+      maxScanDurationInMins: 4
+      threadPerHost: 4
+
+  - type: report
+    parameters:
+      template: "traditional-json"
+      reportDir: "/zap/wrk"
+      reportFile: "zap-report.json"
+      reportTitle: "FleetSec Authenticated DAST Report"
+    risks:
+      - high
+      - medium
+      - low
+      - info

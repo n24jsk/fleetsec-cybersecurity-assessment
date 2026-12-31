@@ -1,0 +1,19 @@
+# ==============================================================================
+# CODEOWNERS - FleetSec S.A.S.
+# Politica de Break-Glass y Proteccion de Controles de Seguridad:
+# Configurar Branch Protection en `main` con "Require review from Code Owners"
+# y minimo 2 aprobaciones (@n24jsk + @fleetsec-security-lead / @fleetsec-platform-lead)
+# ==============================================================================
+
+# Pipeline DevSecOps y reglas de seguridad
+/.github/workflows/       @n24jsk @fleetsec-secops-approver
+/.github/break-glass/     @n24jsk @fleetsec-secops-approver
+/.github/zap/             @n24jsk @fleetsec-secops-approver
+/.gitleaks.toml           @n24jsk @fleetsec-secops-approver
+/app/semgrep-rules/       @n24jsk @fleetsec-secops-approver
+
+# Infraestructura como Codigo (AWS Hardening)
+/terraform/               @n24jsk @fleetsec-cloud-approver
+
+# Reglas de deteccion e IR
+/incident-response/       @n24jsk @fleetsec-secops-approver
