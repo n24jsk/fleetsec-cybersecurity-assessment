@@ -1,0 +1,53 @@
+rules:
+  - id: fleetsec-jwt-verify-without-algorithms
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      jwt.verify() llamado sin especificar una lista blanca explicita de 'algorithms'.
+      Esto expone el servicio a ataques de confusion de algoritmo / alg:none (CWE-345).
+    metadata:
+      cwe: "CWE-345: Insufficient Verification of Data Authenticity"
+      owasp: "A07:2021 - Identification and Authentication Failures"
+      category: security
+    patterns:
+      - pattern-either:
+          - pattern: jwt.verify($TOKEN, $SECRET)
+          - pattern: |
+              jwt.verify($TOKEN, $SECRET, { ... })
+      - pattern-not: |
+          jwt.verify($TOKEN, $SECRET, { ..., algorithms: [...], ... })
+
+  - id: fleetsec-sql-template-literal
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      Construccion dinamica de consulta SQL mediante interpolacion de strings o concatenacion.
+      Use consultas parametrizadas con placeholders '?' (CWE-89).
+    metadata:
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      owasp: "A03:2021 - Injection"
+      category: security
+    pattern-either:
+      - pattern: $DB.exec(`... SELECT ... ${$VAR} ...`)
+      - pattern: $DB.run(`... SELECT ... ${$VAR} ...`)
+      - pattern: $DB.prepare(`... SELECT ... ${$VAR} ...`)
+      - pattern: $DB.exec("SELECT " + $VAR)
+
+  - id: fleetsec-pii-raw-console-log
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      Uso directo de console.log/info/error con posibles datos personales (Ley 1581 / CWE-359).
+      Utilice el logger centralizado con sanitizador PII (app/src/logger.js).
+    metadata:
+      cwe: "CWE-359: Exposure of Private Personal Information to an Unauthorized Actor"
+      owasp: "A09:2021 - Security Logging and Monitoring Failures"
+      regulation: "Ley 1581 de 2012 (Colombia)"
+      category: security
+    pattern-either:
+      - pattern: console.log(..., $X.cedula, ...)
+      - pattern: console.log(..., $X.bank_account, ...)
+      - pattern: console.log(..., $X.password, ...)
+      - pattern: console.log(..., $X.email, ...)
+      - pattern: console.info(..., $X.cedula, ...)
+      - pattern: console.error(..., $X.password, ...)

@@ -1,0 +1,57 @@
+services:
+  # Servicio principal endurecido (Entregable 01 - Pipeline DevSecOps & DAST)
+  fleetsec-api:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: fleetsec-api-hardened
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      NODE_ENV: "production"
+      JWT_SECRET: "${JWT_SECRET:-FleetSec_Demo_Hardened_JWT_Secret_2026_ChangeInProd!}"
+      ALLOWED_ORIGINS: "https://app.fleetsec.local,http://localhost:3000"
+      ALLOWED_WEBHOOK_HOSTS: "api.fleetsec.local,hooks.fleetsec.local"
+      RATE_LIMIT_WINDOW_MS: "300000"
+      RATE_LIMIT_MAX_LOGIN: "5"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - fleetsec-net
+
+  # Servicio vulnerable aislado (Entregable 02 - Demo reproducible de PoCs V-01..V-10 + Bonus)
+  fleetsec-vuln:
+    build:
+      context: ./vapt/vulnerable-app
+      dockerfile: Dockerfile
+    container_name: fleetsec-api-vulnerable
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: "3001"
+      IMDS_MOCK_URL: "http://imds-mock:8081"
+    depends_on:
+      - imds-mock
+    networks:
+      - fleetsec-net
+
+  # Simulador local de AWS EC2 Instance Metadata Service (IMDSv1) para PoC V-03 SSRF
+  imds-mock:
+    image: node:20.18.1-alpine3.20
+    container_name: fleetsec-imds-mock
+    working_dir: /srv
+    volumes:
+      - ./vapt/vulnerable-app/imds-mock.js:/srv/imds-mock.js:ro
+    command: ["node", "imds-mock.js"]
+    networks:
+      - fleetsec-net
+
+networks:
+  fleetsec-net:
+    driver: bridge
