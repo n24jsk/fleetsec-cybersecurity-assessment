@@ -41,7 +41,6 @@ jobs:
   - type: activeScan
     parameters:
       context: "FleetSec-Staging-API"
-      policy: "API-minimal"
       maxRuleDurationInMins: 1
       maxScanDurationInMins: 4
       threadPerHost: 4

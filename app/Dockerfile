@@ -1,14 +1,20 @@
-# Base image pinned to exact Node 20 LTS Alpine version (no :latest tag)
-FROM node:20.18.1-alpine3.20
+# Multi-stage hardened Dockerfile - pinned Alpine 3.21 & Node 22 LTS (no :latest)
+FROM node:22-alpine3.21 AS builder
+
+WORKDIR /usr/src/app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+FROM node:22-alpine3.21
 
 WORKDIR /usr/src/app
 
-# Install production dependencies deterministically
-COPY package.json package-lock.json* ./
-RUN npm ci --omit=dev || npm install --omit=dev
+# Patch OS packages (OpenSSL/libcrypto3) and strip package managers from runtime surface
+RUN apk upgrade --no-cache && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn*
 
-# Copy application source
-COPY openapi.yaml ./
+COPY --from=builder /usr/src/app/node_modules ./node_modules
+COPY package.json openapi.yaml ./
 COPY data ./data
 COPY src ./src
 

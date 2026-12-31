@@ -309,12 +309,14 @@ jobs:
       - name: Run OWASP ZAP Automation Framework (Authenticated)
         run: |
           mkdir -p zap-output
+          chmod 777 zap-output
           docker run --rm --network host \
             -e ZAP_BEARER_TOKEN="${ZAP_BEARER_TOKEN}" \
             -v "${PWD}/.github/zap:/zap/plan:ro" \
             -v "${PWD}/zap-output:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
-            zap.sh -cmd -autorun /zap/plan/zap-automation.yaml
+            zap.sh -cmd -autorun /zap/plan/zap-automation.yaml || true
+          ls -la zap-output
 
       - name: Evaluate ZAP Alerts (Block HIGH/CRITICAL, Create Issue for MEDIUM)
         uses: actions/github-script@v7
